@@ -96,18 +96,20 @@ test('workshop manifest is valid and every bilingual workshop file exists', () =
   }
 });
 
-test('both workshop section introductions use the expected titles and copy', () => {
+test('both workshop section introductions preserve titles and link to the open course', () => {
   const expected = {
     en: ['Workshops', 'Monthly hands-on learning for humanities scholars',
-      'Explore upcoming workshops and revisit teaching materials from past sessions.', ''],
+      'Explore upcoming workshops and revisit teaching materials from past sessions.'],
     zh: ['CHAI 工作坊', '為人文領域學者舉辦的每月實作交流',
-      '查看近期工作坊，並瀏覽過往場次的教學資料。', ''],
+      '查看近期工作坊，並瀏覽過往場次的教學資料。'],
   };
   for (const language of languages) {
     const parsed = content(read(`content/${language}/workshops.md`));
     assert.deepEqual([
-      parsed.data.title, parsed.data.subtitle, parsed.data.lede, parsed.body.trim(),
+      parsed.data.title, parsed.data.subtitle, parsed.data.lede,
     ], expected[language]);
+    assert.match(parsed.body, /\]\(ai-knowledge-production\/\)/);
+    assert.ok(fs.existsSync(path.join(root, 'ai-knowledge-production/index.html')));
   }
 });
 

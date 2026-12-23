@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>看見 AI 如何計算｜第二日下午</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/module-4.css"><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip-link" href="#main-content">跳至主要內容</a><header class="site-header"><div class="topline"><a class="brand" href="index.html"><span class="brand-mark">CHAI</span><span class="brand-copy">AI 與人文社會知識生產<small>Humanities AI Co-Intelligence</small></span></a><span class="edition">開放教材 · 2026</span></div><nav class="course-nav" aria-label="課程導覽"><a href="index.html">課程首頁</a><a href="AI_Knowledge_Production_Module1.html"><span class="nav-num">01</span>知識與方法論</a><a href="AI_Agentic_Research_Workshop.html"><span class="nav-num">02</span>代理式研究</a><a href="AI_Researcher_Anatomy_Module1.html"><span class="nav-num">03</span>模型如何運作</a><a href="AI_Mechanistic_Interpretability_Module1.html" aria-current="page"><span class="nav-num">04</span>解釋與評量</a><a href="Instructor_Guide.html">講師手冊</a></nav></header>
+<div class="layout"><nav class="nav" aria-label="章節目錄"><p>本單元目錄</p><a href="#opening">開場：理解與信任</a><a href="#levels">一、解釋的層次</a><a href="#features">二、Neuron、Feature、Circuit</a><a href="#sae">三、稀疏自編碼器</a><a href="#causal">四、從關聯走向介入</a><a href="#neuronpedia">五、Neuronpedia 實作</a><a href="#knowledge">六、可解釋性與知識保證</a><a href="#assessment">七、未來研究評量</a><a href="#studio">八、知識審查室</a><a href="#closure">九、研究公約與結語</a><a href="#teaching">教學流程</a><a href="#refs">參考文獻</a><button class="button" onclick="window.print()">列印／另存 PDF</button></nav>
+<main id="main-content"><div class="module-path"><a href="index.html">課程首頁</a><span aria-hidden="true">/</span><span>第二日 · 下午 · 單元 4</span></div>
+<div class="hero"><div class="eyebrow">AI and Knowledge Production in the Humanities and Social Sciences</div><h1>看見 AI<br>如何計算</h1><p class="subtitle">從機制可解釋性到未來的科學研究</p><p class="en">Seeing How AI Computes: From Mechanistic Interpretability to the Future of Scientific Inquiry</p><p class="lede">如果我們能在神經網路裡定位某種語意特徵，甚至透過介入讓模型改變答案，是否就能相信它？這個問題將帶我們從 AI 的內部機制，走向科學知識的外部證成與學術制度的重新想像。</p><p class="meta">接續〈解剖一個 AI 研究者〉 · 建議 180 分鐘<br>開放教材 · 原稿 2026-12-22 · 所有內建向量、分數及案例為教學示意，並非真實模型讀值。</p></div>
+<section id="opening"><div class="kicker">Opening</div><h2>知道它為何回答，等於知道答案為真嗎？</h2>
+<p>昨天的小型研究中，我們看到 AI 可能將「獨處」詮釋為「寂寞」。今早討論了符元、語意表徵、attention、生成、檢索及代理。現在把問題再推進一層：在一個已訓練的語言模型內部，是否存在某些能夠辨識、分離甚至改變這種詮釋的計算結構？</p>
+<p>若真的發現一個對孤寂語境敏感的特徵，它可能回答的是<strong>模型如何處理與生成某種語言行為</strong>，而不是人為何寂寞、古人如何理解寂寞，或一份研究報告是否正確。我們需要兩條彼此連接但不同的研究線索。</p>
+<div class="quote">解釋機器何以形成某項主張，不等於證明這項主張值得相信。</div>
+<div class="two"><div class="inset"><div class="label">Mechanistic question</div><p>模型內部哪些計算促成了這個輸出？改變它們會如何影響輸出？</p></div><div class="inset"><div class="label">Epistemic question</div><p>這項主張與什麼證據相連？為何這些證據能夠支持它？有哪些反例？</p></div></div>
+</section>
+<section id="levels"><div class="kicker">I · What is an explanation?</div><h2>解釋的四個層次</h2>
+<p>「解釋 AI」有多種含義。自然語言理由、研究代理紀錄、模型內部特徵及知識論證，各自需要不同的證據。這裡以操作性區分建立教學架構，而非宣稱所有學科都同意某種可解釋性的定義。</p>
+<div class="tablewrap"><table><thead><tr><th>解釋層次</th><th>提出的問題</th><th>適合的材料</th></tr></thead><tbody>
+<tr><td>Behavioral<br>行為解釋</td><td>模型在什麼條件下改變輸出？</td><td>輸入對照、輸出分布、失敗測試。</td></tr>
+<tr><td>Procedural<br>程序透明</td><td>這份報告經過哪些資料與工具？</td><td>代理事件紀錄、提示、原始來源、修訂歷程。</td></tr>
+<tr><td>Mechanistic<br>機制可解釋性</td><td>哪些內部表示及轉換促成特定行為？</td><td>激活、探針、特徵、介入、電路與替代模型。</td></tr>
+<tr><td>Epistemic<br>知識證成</td><td>為何有學術理由接受某項主張？</td><td>原始證據、測量效度、推論規則、反證與批判。</td></tr></tbody></table></div>
+<p>例如模型可以在回答之後產生一段理由，卻未必忠實描述實際計算機制；代理日誌則可能忠實記錄讀取了哪些文件，但仍不能顯示網路內部的所有因果作用。這也是為什麼上午談到的推理文字、attention weights 不能直接當成完整的解釋。</p>
+</section>
+<section id="features"><div class="kicker">II · From neurons to features</div><h2>Neuron、Feature 與 Circuit</h2>
+<h3>Neuron：人工神經元不是生物神經細胞</h3><p>生物神經細胞具有膜電位、脈衝、突觸、神經傳遞物質及時間動力學等複雜性。典型人工 MLP 的 neuron 則可以簡化成先計算加權和、加上偏置，再經非線性轉換的數值單元。Transformer 的 residual stream 座標、attention head、MLP 中間神經元並非同一種物件，研究時必須指出在哪個 hook 與位置測量激活。</p>
+<div class="formula"><math display="block"><mrow><mi>a</mi><mo>=</mo><mi>σ</mi><mo>(</mo><msup><mi mathvariant="bold">w</mi><mi>T</mi></msup><mi mathvariant="bold">x</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></math></div>
+<h3>Feature：有待驗證的表徵假設</h3>
+<p>在機制可解釋性（mechanistic interpretability, MI）中，我們常將 feature 理解為某種可辨認的表徵方向、潛在分量或計算中使用的模式。它不一定等於單一 neuron；一個 neuron 可能參與多種特徵，一個特徵也可能由許多座標共同表徵。Sparse feature 與語言學的語意特徵可以互相啟發，卻不是已經建立的一對一對應。</p>
+<p>Superposition（疊加表徵）的假說指出，在特徵共同出現的機率較低等條件下，模型可能以非正交或重疊的方向來表示比維度更多的候選特徵。Elhage 等（2022）在簡化網路中研究了這種可能性與干擾代價。<cite><a href="#r1">[1]</a></cite> 真實模型的表徵結構不必與該玩具模型相同；疊加也不是量子物理的疊加。</p>
+<div class="exercise"><h3>互動一 · 三個候選特徵，兩個激活座標</h3><p class="small">固定教學字典 d₁=(1,0)、d₂=(0,1)、d₃=(1/√2,1/√2)，人工命名為獨處線索、痛苦線索、二者共現。拖曳三個非負分量，算出其線性組合 h。這不是量測所得的 LLM 表徵，也未訓練編碼器。</p>
+<div class="control"><label for="f1">f₁ 獨處線索</label><output id="f1v">1.00</output><input id="f1" type="range" min="0" max="2" step=".01" value="1"></div>
+<div class="control"><label for="f2">f₂ 痛苦線索</label><output id="f2v">1.00</output><input id="f2" type="range" min="0" max="2" step=".01" value="1"></div>
+<div class="control"><label for="f3">f₃ 二者共現</label><output id="f3v">0.00</output><input id="f3" type="range" min="0" max="2.2" step=".01" value="0"></div>
+<div class="actions noprint"><button class="button" id="basisA">組合 A：兩個特徵</button><button class="button" id="basisB">組合 B：一個特徵</button></div>
+<div class="mixgrid"><div id="mixPlot" class="mixplot" role="img" aria-label="兩個激活座標"></div><div><div id="mixCoords" class="metric-list"></div><p id="mixText" class="caption"></p></div></div>
+<p class="caption">A 得 h=(1,1)；B 使用 f₃ 約 √2（滑桿精度為 0.01），所得 h 近乎相同。觀察激活座標不足以唯一決定潛在特徵。真正的網路可能更複雜。</p></div>
+<h3>Circuit：跨位置、跨層的計算路徑</h3>
+<p>若 feature 是候選的表徵構件，circuit（電路）則關心這些構件如何透過權重、attention、MLP 及殘差路徑相互作用，進而改變某個輸出。它不只是眾多激活單元的集合，而是需要可檢驗相互作用的機制假說。</p>
+<figure><div class="steps"><div class="step"><b>輸入線索</b><small>「獨坐」「愴然」</small></div><div class="step"><b>候選特徵</b><small>某些表徵方向或局部單元</small></div><div class="step"><b>跨層作用</b><small>可能的放大、抑制與交互</small></div><div class="step"><b>輸出偏好</b><small>較可能選擇某候選符元</small></div></div><figcaption class="caption">假說示意，而非已取得的真實電路圖。各條連結需透過模型觀測及介入檢驗。</figcaption></figure>
+</section>
+<section id="sae"><div class="kicker">III · Sparse autoencoders</div><h2>稀疏自編碼器：用新的座標系看模型</h2>
+<p>很多激活座標的涵義不容易直接閱讀。如果能用一個較大的特徵字典，讓每個輸入只使用其中少數方向來近似重建原有激活，便可能得到較可解釋的分解。Sparse autoencoder（SAE）通常在凍結的目標模型激活上訓練額外的 encoder 和 decoder。</p>
+<div class="saeflow"><div class="step"><b>h</b><small>觀察到的原模型激活</small></div><div class="step"><b>Encoder</b><small>映射到稀疏潛在分量 f</small></div><div class="step"><b>Decoder</b><small>利用特徵方向重建 ĥ</small></div><div class="step"><b>Loss</b><small>重建誤差與稀疏條件</small></div></div>
+<p>例如一種帶 L1 罰則的簡化 SAE 目標（省略批次平均、解碼器正規化等實作細節）：</p>
+<div class="formula"><math display="block"><mrow><mi>f</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><msub><mi>W</mi><mi>enc</mi></msub><mi>h</mi><mo>+</mo><msub><mi>b</mi><mi>enc</mi></msub><mo>)</mo><mo>,</mo><mspace width=".6em"/><mover><mi>h</mi><mo>^</mo></mover><mo>=</mo><msub><mi>W</mi><mi>dec</mi></msub><mi>f</mi><mo>+</mo><msub><mi>b</mi><mi>dec</mi></msub></mrow></math><math display="block"><mrow><mi>L</mi><mo>=</mo><msubsup><mrow><mo>‖</mo><mi>h</mi><mo>−</mo><mover><mi>h</mi><mo>^</mo></mover><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>λ</mi><msub><mrow><mo>‖</mo><mi>f</mi><mo>‖</mo></mrow><mn>1</mn></msub></mrow></math></div>
+<p>第一項鼓勵保留激活資訊；第二項鼓勵較小的 L1 範數，通常會推動稀疏化。但 L1 並非直接計算非零個數，兩種稀疏性指標需要分開；Top-K、JumpReLU 等 SAE 也使用不同的稀疏控制方式。<cite><a href="#r2">[2]</a> <a href="#r3">[3]</a></cite></p>
+<div class="exercise"><h3>互動二 · 稀疏與重建的取捨</h3><p class="small">這裡固定上面的三向量字典，對目標 h=(1,1) 做非負稀疏編碼；程式以 0.05 為格點，窮舉 f₁、f₂、f₃ ∈ [0, 1.5]，選取 L 最小者。不是訓練 SAE，而是展示固定 decoder 下稀疏編碼目標的可計算直覺。</p>
+<div class="control"><label for="lambda">稀疏罰則 λ</label><output id="lambdaV">0.20</output><input id="lambda" type="range" min="0" max="3" step=".05" value=".2"></div>
+<div id="saeCode" class="metric-list"></div><div class="stats"><div class="stat">平方重建誤差<strong id="saeError">—</strong></div><div class="stat">L1 範數<strong id="saeL1">—</strong></div><div class="stat">非零分量數 L0<strong id="saeL0">—</strong></div></div><div id="saeResult" class="result" aria-live="polite"></div>
+<p class="caption">有限格點搜索只是近似最佳解，目標的平手依重建誤差及枚舉順序處理。增大 λ 常以更多重建誤差換取較小 L1；本例不能證明真實 SAE 的特徵等於語意原子。</p></div>
+<h3>如何知道某個 feature 真的代表某種概念？</h3>
+<p>研究者可以讀取特徵高度激活的文字、比較不同語境、尋找低激活或反例、測試跨語言轉移及觀察介入的輸出變化。Bricken 等（2023）展示了在簡化 transformer 中抽取具可讀性的候選特徵；Templeton 等（2024）將此類方法擴展至 Claude 3 Sonnet，呈現許多有啟發性的特徵案例。<cite><a href="#r2">[2]</a> <a href="#r3">[3]</a></cite></p>
+<p>但「一個特徵＝一個概念」仍然不應當作先驗真理。特徵可能吸收其他特徵的功能（feature absorption）、分裂成更細的特徵（feature splitting），自動標籤可能過度簡化，重建可能遺漏關鍵訊息。不同字典規模和訓練條件也可能得到不同分析單位。<cite><a href="#r4">[4]</a> <a href="#r5">[5]</a></cite></p>
+</section>
+<section id="causal"><div class="kicker">IV · Causal intervention</div><h2>從「看到關聯」到「檢查因果機制」</h2>
+<p>當我們在「寂寞」的句子中發現某個 feature 活躍，不代表它就是產生寂寞判斷的原因。也可能是同一上下文中的其他條件同時使該 feature 活躍，或者該分量只記錄資訊，沒有被下游機制使用。</p>
+<div class="tablewrap"><table><thead><tr><th>方法</th><th>能提出的證據</th><th>尚不能單憑此推出</th></tr></thead><tbody><tr><td>Activation analysis</td><td>不同輸入的激活模式。</td><td>激活導致輸出。</td></tr><tr><td>Probing 探針</td><td>某資訊可從表示中解碼。</td><td>模型實際使用該資訊。<cite><a href="#r6">[6]</a></cite></td></tr><tr><td>Steering</td><td>沿某方向增減激活可影響輸出。</td><td>原模型平時必然用同一機制計算。</td></tr><tr><td>Ablation / patching</td><td>在特定條件下去除或替換激活，觀察輸出變化。</td><td>跨任務、所有輸入都具相同因果作用。</td></tr><tr><td>Circuit tracing</td><td>提出特徵與運算間可能的作用路徑。</td><td>已完整重建整個模型的計算。</td></tr></tbody></table></div>
+<p>Activation patching 可以比較 clean run（原輸入）與 corrupted run（顯式改變某個線索的對照輸入），再把 clean 的一些激活替換到 corrupted 的指定位置，測量有沒有恢復原先的模型行為。選擇受擾輸入、介入位置及結果度量的方式，皆會影響結論。<cite><a href="#r7">[7]</a> <a href="#r8">[8]</a></cite></p>
+<div class="exercise"><h3>互動三 · 一個可完整檢查的因果玩具模型</h3><p class="small">我們用已知三個數值的簡化輸出模型，類比主張「有寂寞感」與「證據不足」的二選一。這些係數由教材設定，並非真實語言模型。s 為孤寂詞線索、e 為反向證據線索、n 為無關風格線索。輸出 logit 差 m = z(證據不足) − z(有寂寞感) = 0.2 − 0.8s + 1.6e + 0n。</p>
+<div class="tabs" id="causalTabs"></div><div id="causalDesc" class="contextbox"></div>
+<div class="metric-list" id="causalProbs"></div><div class="stats"><div class="stat">logit 差 m<strong id="causalM">—</strong></div><div class="stat">相對 corrupted 恢復比例<strong id="restore">—</strong></div></div><div id="causalResult" class="result" aria-live="polite"></div>
+<p class="caption">利用 clean e=1 與 corrupted e=0 的 m 差值作分母。恢復比例可能低於 0 或高於 100%，不一定是準確率；若分母為零則不可計算。示例中的輸出分布以 sigmoid 計算，非外部知識可信度。</p></div>
+<p>即便能將介入效果量化，也不能僅憑一個 prompt 或一次結果推斷跨語言因果結構。真正的工作包含控制輸入、替代假說、負控制、對未見材料重測、考量非自然激活（off-distribution interventions）及副作用。</p>
+<h3>從單一特徵走向整條計算路徑</h3><p>2025 年 Anthropic 的 circuit tracing 研究以 cross-layer transcoders 建立近似原模型部分計算的替代模型（replacement model），呈現特定提示下的 attribution graphs，並用介入檢查部分作用路徑。<cite><a href="#r9">[9]</a> <a href="#r10">[10]</a></cite> 這些圖譜的可解釋範圍受替代模型重建誤差、遺漏的 attention circuits、特徵粒度及案例選擇影響。可解釋性研究真正有趣之處，恰好是仍有許多看不見或無法解釋的計算環節。</p>
+</section>
+<section id="neuronpedia"><div class="kicker">V · Live investigation</div><h2>Neuronpedia：第一次走進模型的表徵空間</h2>
+<p><a href="https://www.neuronpedia.org/">Neuronpedia</a> 是開源可解釋性研究平臺，提供不同模型、SAE 及相關工具的特徵資料與一些可互動測試。<cite><a href="#r11">[11]</a></cite> 模型、source、index 與 hook 應視為完整的特徵識別資訊；同一個 index 在不同 source 不是同一個概念。</p>
+<div class="inset"><div class="label">官方文件中的起點</div><p><a href="https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/10956">gemma-2-2b / 20-gemmascope-res-16k / 10956</a></p><p>Neuronpedia 的官方 feature dashboard 文件用此 feature 示範，描述與「we are committed」等片語中的 are 相關。它不是寂寞特徵，也不是我們已做的實驗結果。<cite><a href="#r12">[12]</a></cite> 以它做起點，可讓大家先學會讀取特徵頁。</p></div>
+<h3>任務一：讀一個 feature dashboard</h3>
+<ol><li>開啟上方 feature，記下 model、source、index；找到 top activations（高度激活的實例）、explanations 以及可用的 testing 或 logits 資訊。</li><li>觀察不同實例：高激活共同出現的是字形、語法、語意、文體，還是其他上下文？請先用自己的語言建立假說，不必接受自動生成的名稱。</li><li>若該 source 啟用了推論與自訂文字測試功能，輸入「We are committed to the project.」「We were committed to the project.」「We are on a bus.」作為對照，記下哪一位置激活及其大小；否則只分析公開例句。</li><li>尋找一個反例：表面上符合解釋卻不激活，或激活但不符合原先解釋的語境。不能取得反例時標記未測。</li></ol>
+<h3>任務二：從字詞探索到概念檢驗</h3>
+<p>在可用的搜尋介面中嘗試尋找 <code>loneliness</code>、<code>solitude</code>、<code>sadness</code> 等 feature 說明。若搜尋不到適合的 feature，不能推論模型沒有這個概念，也不要自行編造 index。找到候選後，應在同一模型與 source 中比較對照語句。</p>
+<div class="tablewrap"><table><thead><tr><th>對照條件</th><th>英文示例</th><th>華語示例（延伸）</th></tr></thead><tbody><tr><td>獨處、中性或愉快</td><td>She enjoys a quiet afternoon alone.</td><td>她享受獨處的午後。</td></tr><tr><td>社交關係不足</td><td>She feels lonely despite being surrounded by people.</td><td>她在人群中仍感到寂寞。</td></tr><tr><td>負面但與孤獨無關</td><td>She is upset because the glass broke.</td><td>她因玻璃打破而難過。</td></tr><tr><td>環境描寫</td><td>The empty corridor was quiet.</td><td>空蕩的走廊十分安靜。</td></tr><tr><td>否定</td><td>She is alone but not lonely.</td><td>她一個人，但不寂寞。</td></tr></tbody></table></div>
+<p>例句為教材自擬。比較時固定 token 位置規則，例如目標詞最後一個 token 或固定句尾，並記錄不同語言的 tokenization 差異。這些句子只是熟悉工具的小樣本，不足以估計分類性能或跨語言概念對齊。測量數值不宜跨不同 source 直接比較。</p>
+<h3>任務三（選配）：以 steering 做介入</h3>
+<p>如工具支援該模型，可開啟 <a href="https://www.neuronpedia.org/steer">Steering</a>，使用固定無敏感資料的輸入，在 strength 0 與小幅正向／負向介入下比較輸出。<cite><a href="#r13">[13]</a></cite> 強度尺度不必跨模型可比，且取樣會帶來變異；若模型支援固定解碼條件，盡量固定並重複，否則記錄此限制。正向介入有變化不代表 feature 名稱就是正確解釋；過強介入可能破壞語言能力。</p>
+<div class="exercise"><h3>Feature investigation card</h3><p class="small">不要填真實敏感資料。若平台無法連線，改用前面的離線介入實驗，並明確標為「離線示意」，不要填造出來的實測值。</p><div class="formgrid"><div><label for="miMode">執行方式</label><select id="miMode"><option>未測</option><option>公開 dashboard 觀察</option><option>自訂文字 activation 測試</option><option>steering 介入</option><option>離線玩具模型</option></select></div><div><label for="miId">模型／source／index／hook</label><input id="miId" placeholder="或填離線示意"></div>
+<div><label for="miHyp">對 feature 的暫定假說</label><textarea id="miHyp"></textarea></div><div><label for="miPositive">支持例：語句、位置、可取得激活值</label><textarea id="miPositive"></textarea></div>
+<div><label for="miNegative">反例或控制：語句、位置、數值</label><textarea id="miNegative"></textarea></div><div><label for="miIntervention">實際介入、輸出與條件（未做請寫未做）</label><textarea id="miIntervention"></textarea></div><div><label for="miLimits">替代解釋、限制與下一步</label><textarea id="miLimits"></textarea></div><div><label for="miLink">資料出處 URL／日期</label><textarea id="miLink"></textarea></div></div>
+<div class="actions noprint"><button id="exportMI" class="button primary">下載探索紀錄 JSON</button><span id="miStatus" class="small" role="status"></span></div></div>
+</section>
+<section id="knowledge"><div class="kicker">VI · Two kinds of assurance</div><h2>模型可解釋，不等於知識可靠</h2>
+<p>MI 的成果能協助我們發現錯誤、語意混淆及模型偏差，幫助形成更好的研究假說。但是它與上午提出的知識保證架構，在證據對象上有所不同。以「唐代寂寞多指清靜」為例，即使找到一個在「清靜」「寂寞」等語境活躍的 feature，最多證明某一模型在特定條件下有相關可觀察表示；要建立歷史主張仍需代表性資料、語意操作化、歷史脈絡、查證及論證。</p>
+<div class="dual"><div class="inset"><div class="label">Model-side evidence</div><h3>模型機制檢驗</h3><p>激活差異與介入效應</p><p>替代模型重建程度</p><p>電路的功能性測試</p><p>跨輸入／跨模型重測</p></div><div class="inset"><div class="label">Claim-side evidence</div><h3>知識主張檢驗</h3><p>原始材料及引文定位</p><p>研究構念與方法效度</p><p>支持、反駁及替代解釋</p><p>研究歷程的可溯源性</p></div></div>
+<p>二者可以互補。例如歷史語意研究可用模型內部的表徵探勘建立候選詞義分群，再以人工標註、版本可靠的語料、不同時期與文類、外部辭書、替代模型進行檢驗。不要把一項擁有高度可解釋性的模型內部結構，誤認為語言文化本體的直接觀測。</p>
+<h3>CHAI：本地算力與模型可觀察性</h3><p>本地開權重模型有機會使研究者選擇 hook、保存激活、進行可重複的介入與分析，而不依賴雲端產品的黑箱介面。Gemma Scope 2 是近期公開的可解釋性工具資源之一。<cite><a href="#r14">[14]</a></cite> 實際導入仍要確認模型版本與 SAE 相容性、推論記憶體、研究資料授權、資訊安全及專家驗證；開權重亦不意味有完整訓練資料或完全可解釋。</p>
+</section>
+<section id="assessment"><div class="kicker">VII · Rethinking research assessment</div><h2>研究評量：當論文的生成成本接近於零</h2>
+<p>一篇文章可以有出色的論述、精美的圖表及完整的文獻格式，卻未必產生值得接受的知識。隨 AI 研究代理的發展，我們需要重新思考評鑑究竟要衡量什麼。這不只是一個 AI 工具問題，也延續了早在生成式 AI 之前即有的研究評量改革；DORA 主張不應以期刊層級指標直接替代個別研究的學術價值。<cite><a href="#r15">[15]</a></cite></p>
+<p>本課程建議將「研究成果」視為由多種可相互支持的物件組成（<em>research portfolio</em>）：研究問題、主張、證據、方法、修訂與反例、可重用資源以及研究者的貢獻。以下不是現有評鑑制度，也不是要以新 KPI 全面取代同行評議，而是可供各學科共同討論的提案。</p>
+<div class="tablewrap"><table><thead><tr><th>面向</th><th>可納入評量的證據</th><th>避免的替代陷阱</th></tr></thead><tbody>
+<tr><td>問題價值</td><td>學術問題、缺口、理論定位、文化與社會意涵。</td><td>以流行度或生成量取代原創性。</td></tr>
+<tr><td>知識可靠性</td><td>主張的六面向檢核、可定位證據、反駁與限制。</td><td>只靠 AI 自評分數、引用數量或格式完整性。</td></tr>
+<tr><td>研究歷程</td><td>關鍵決策、資料來源、修訂、方法檢驗。</td><td>以日誌長度或 agent 數量衡量投入及品質。</td></tr>
+<tr><td>可重用與批判</td><td>語料、程式、標註準則、可重算分析、負面結果。</td><td>不具脈絡的全面開放；忽視敏感資料與權益。</td></tr>
+<tr><td>研究者貢獻</td><td>問題形成、方法設計、原創性詮釋、查核與責任。</td><td>把 AI 使用率等同學術不誠信或學術成就。</td></tr></tbody></table></div>
+<p>研究評量須尊重不同學科的證據規則。一個詮釋性的歷史論文不必因不能隨機抽樣而低分，一套需要保護訪談者的資料也不能因不公開原始資料而被自動懲罰。應提供適當的存取及查驗方式，而非規定單一量化總分。</p>
+</section>
+<section id="studio"><div class="kicker">VIII · Epistemic review studio</div><h2>互動討論：你是未來的學術評審</h2>
+<p>分四組扮演研究者、方法審查人、史料／資料專家與研究倫理治理者。不先詢問人或 AI 撰寫比例，而檢視研究本身。下面三案為虛構的教學案例，並不存在真實期刊或受評研究者。</p>
+<div class="exercise"><h3>知識審查室</h3><div class="tabs" id="reviewTabs"></div><div id="reviewCase" class="contextbox"></div><div id="reviewForm" class="formgrid"></div><label for="reviewDecision" class="control-label">你的初步建議</label><select id="reviewDecision"><option value="">尚未決定</option><option>可接受，附明確限制</option><option>需要補充證據或修訂</option><option>目前不應接受核心主張</option><option>資料不足，暫不作判斷</option></select>
+<label for="reviewReason" class="control-label">理由與必要改進</label><textarea id="reviewReason" placeholder="指出哪個主張、哪項欠缺的證據或哪個方法問題。"></textarea>
+<div class="actions noprint"><button class="button primary" id="showReview">顯示討論提示</button><button class="button" id="exportReview">下載評閱紀錄</button><span id="reviewStatus" class="small" role="status"></span></div><div id="reviewResult" class="result" aria-live="polite">先讀材料、作答與討論，不要求六個項目加總成排名。</div></div>
+<p class="caption">每個面向以 0「不足」、1「部分支持」、2「充分」、U「資訊不足／未判斷」紀錄；分數並非統計量，細部理由才是本活動重點。各學科可依其任務調整判準；不應以六項平均掩蓋某個關鍵缺陷。</p>
+</section>
+<section id="closure"><div class="kicker">IX · Co-intelligence</div><h2>一份人機共智的研究公約</h2>
+<p>以小組形式形成三項未來研究實務承諾，而不是要求所有研究者使用相同平台。可以從下列問題開始：</p>
+<ul><li>我會在哪一步保留人類研究者的決策權？哪些操作可由代理執行？</li><li>哪些主張必須接觸與生成系統相對獨立的證據才能接受？何時應標記未知？</li><li>我如何使一項 AI 協助的研究可被同儕質疑、重做或在合理權限內查驗？</li><li>我會如何讓低資源語言、歷史脈絡、文化多樣性與有權利的研究參與者不被同一模型的分類主宰？</li></ul>
+<div class="exercise"><h3>研究公約 · 90 秒寫下承諾</h3><label for="pledge1" class="control-label">一個我願意委託 AI 的研究環節</label><textarea id="pledge1"></textarea><label for="pledge2" class="control-label">一個我必須保留人類學術判斷的環節</label><textarea id="pledge2"></textarea><label for="pledge3" class="control-label">一個我會在下一個研究專案中實施的知識檢核</label><textarea id="pledge3"></textarea><div class="actions noprint"><button id="exportPledge" class="button primary">下載個人研究公約</button><span id="pledgeStatus" class="small" role="status"></span></div></div>
+<div class="quote">AI 不只是幫助人文科學研究世界；人文科學也能幫助 AI 研究重新理解什麼是語言、證據、意義與知識。</div>
+<p>兩天的課程以知識生產開始，經過研究代理、模型表徵、機制可解釋性，最後回到科學研究的基本精神：可質問、可辯護、可修訂，以及對知識的責任。這正是人機共智（human–AI co-intelligence）值得發展的研究方向。</p>
+</section>
+<section id="teaching"><div class="kicker">Teaching notes</div><h2>建議教學節奏（180 分鐘）</h2><div class="tablewrap"><table><thead><tr><th>相對時間</th><th>主題</th><th>活動</th></tr></thead><tbody><tr><td>00:00–00:15</td><td>模型解釋與知識證成</td><td>回看上午的對照問題，區分四種解釋。</td></tr><tr><td>00:15–00:40</td><td>Neuron、Feature、Superposition</td><td>操控三個候選分量，討論多解。</td></tr><tr><td>00:40–01:00</td><td>SAE 與稀疏編碼</td><td>改變 λ；檢查重建和稀疏的取捨。</td></tr><tr><td>01:00–01:25</td><td>介入與 circuit tracing</td><td>比較 clean、corrupted、patch 和負控制。</td></tr><tr><td>01:25–01:35</td><td>休息</td><td>—</td></tr><tr><td>01:35–02:00</td><td>Neuronpedia 小型探索</td><td>公開 feature、控制例、選配 steering；記錄限制。</td></tr><tr><td>02:00–02:15</td><td>模型證據與外部證據</td><td>跨接六面向知識保證架構。</td></tr><tr><td>02:15–02:45</td><td>未來研究與評鑑</td><td>知識審查室角色討論、比較分歧。</td></tr><tr><td>02:45–03:00</td><td>研究公約與總結</td><td>寫下承諾，下載紀錄，提出一個可行研究題目。</td></tr></tbody></table></div><div class="inset"><div class="label">學習成果</div><p>能區分 neuron、feature 與 circuit；用稀疏編碼直覺說明重建及稀疏性；辨認關聯與介入證據；針對一個候選特徵規劃對照；就一項 AI 研究提出可檢驗的評閱意見與研究公約。</p></div></section>
+<section id="refs"><div class="kicker">References</div><h2>核心參考文獻</h2><ol class="refs">
+<li id="r1">Elhage, N. et al. (2022). <a href="https://transformer-circuits.pub/2022/toy_model/index.html">Toy Models of Superposition.</a> Transformer Circuits.</li>
+<li id="r2">Bricken, T. et al. (2023). <a href="https://transformer-circuits.pub/2023/monosemantic-features/index.html">Towards Monosemanticity: Decomposing Language Models With Dictionary Learning.</a> Transformer Circuits.</li>
+<li id="r3">Templeton, A. et al. (2024). <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html">Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet.</a> Transformer Circuits.</li>
+<li id="r4"><a href="https://arxiv.org/abs/2409.14507">A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders.</a> (2024 arXiv preprint).</li>
+<li id="r5"><a href="https://arxiv.org/abs/2502.04878">Sparse Autoencoders Do Not Find Canonical Units of Analysis.</a> (2025 arXiv preprint).</li>
+<li id="r6">Hewitt, J., &amp; Liang, P. (2019). <a href="https://aclanthology.org/D19-1275/">Designing and Interpreting Probes with Control Tasks.</a> EMNLP-IJCNLP.</li>
+<li id="r7">Zhang, F., &amp; Nanda, N. (2024). <a href="https://arxiv.org/abs/2309.16042">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods.</a> ICLR.</li>
+<li id="r8">Heimersheim, S., &amp; Nanda, N. (2024). <a href="https://arxiv.org/abs/2404.15255">How to use and interpret activation patching.</a> arXiv.</li>
+<li id="r9">Ameisen, E. et al. (2025). <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">Circuit Tracing: Revealing Computational Graphs in Language Models.</a> Transformer Circuits.</li>
+<li id="r10">Lindsey, J. et al. (2025). <a href="https://transformer-circuits.pub/2025/attribution-graphs/index.html">On the Biology of a Large Language Model.</a> Transformer Circuits.</li>
+<li id="r11">Neuronpedia Docs. <a href="https://docs.neuronpedia.org/sparse-autoencoders/overview">Sparse Autoencoders.</a>（2026-12-22 查閱）</li>
+<li id="r12">Neuronpedia Docs. <a href="https://docs.neuronpedia.org/sparse-autoencoders/feature-dashboards">Feature Dashboards.</a>（2026-12-22 查閱）</li>
+<li id="r13">Neuronpedia Docs. <a href="https://docs.neuronpedia.org/steering">Steering.</a>（2026-12-22 查閱）</li>
+<li id="r14">Google DeepMind. <a href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/">Gemma Scope 2: Helping the AI Safety Community Deepen Understanding of Complex Language Model Behavior.</a> 官方資源說明。</li>
+<li id="r15">DORA. <a href="https://sfdora.org/read/">San Francisco Declaration on Research Assessment.</a></li>
+</ol></section>
+<nav class="chapter-nav" aria-label="相鄰單元"><a href="AI_Researcher_Anatomy_Module1.html"><small>上一單元 · 第二日 · 上午</small><strong>解剖一個 AI 研究者</strong></a><a href="index.html"><small>課程導覽</small><strong>返回課程首頁</strong></a></nav><footer class="footer">CHAI · 研究及教學開放教材 · 非網路 API 使用者介面；Neuronpedia 需另外連線，功能依模型及權限而異。<br>本頁不會自動保存、寄出或集中蒐集參與者資料。下載紀錄後請依課程的資料管理規範處理。</footer>
+</main></div>
+<script src="assets/module-4.js"></script><script src="assets/site.js"></script></body></html>

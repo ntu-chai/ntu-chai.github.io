@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當知識可以被生成｜AI 與人文社會知識生產</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要內容</a><header class="site-header"><div class="topline"><a class="brand" href="index.html"><span class="brand-mark">CHAI</span><span class="brand-copy">AI 與人文社會知識生產<small>Humanities AI Co-Intelligence</small></span></a><span class="edition">開放教材 · 2026</span></div><nav class="course-nav" aria-label="課程導覽"><a href="index.html">課程首頁</a><a href="AI_Knowledge_Production_Module1.html" aria-current="page"><span class="nav-num">01</span>知識與方法論</a><a href="AI_Agentic_Research_Workshop.html"><span class="nav-num">02</span>代理式研究</a><a href="AI_Researcher_Anatomy_Module1.html"><span class="nav-num">03</span>模型如何運作</a><a href="AI_Mechanistic_Interpretability_Module1.html"><span class="nav-num">04</span>解釋與評量</a><a href="Instructor_Guide.html">講師手冊</a></nav></header>
+<div class="layout">
+<nav class="nav" aria-label="章節目錄"><p>本單元目錄</p><a href="#opening">開場：研究的瓶頸</a><a href="#shift">一、AI 的發展與研究</a><a href="#epistemology">二、從文本到知識</a><a href="#six">三、六個知識保證面向</a><a href="#case">四、跨學科案例</a><a href="#architecture">五、生成與驗證分離</a><a href="#future">六、未來的研究與評鑑</a><a href="#lab">七、課堂練習與實作銜接</a><a href="#teaching">教學流程</a><a href="#references">延伸閱讀</a><button class="button" onclick="window.print()">列印／另存 PDF</button></nav>
+<main id="main-content"><div class="module-path"><a href="index.html">課程首頁</a><span aria-hidden="true">/</span><span>第一日 · 上午 · 單元 1</span></div>
+<div class="hero"><div class="eyebrow">AI and Knowledge Production in the Humanities and Social Sciences</div><h1>當知識可以<br>被生成</h1><p class="subtitle">AI 時代的科學研究與認識論轉向</p><p class="en">When Knowledge Can Be Generated: Scientific Research and the Epistemic Turn in the Age of AI</p><p class="lede">當研究報告、分析程式、文獻回顧，甚至新的假說都可以迅速生成，學術專業的核心將不只是產出，更在於判斷：什麼值得問，什麼足以作為證據，以及為何我們有理由相信一項主張。</p><p class="meta">適用對象：人文與社會科學研究者及高教教師 · 不預設程式與機器學習背景<br>開放教材 · 原稿 2026-12-22 · 建議 180 分鐘（含休息與討論）</p></div>
+<section id="opening"><div class="kicker">Opening</div><h2>研究的瓶頸改變了嗎？</h2>
+<p>想像兩位研究者面對同一批地方報刊。一位花三個月閱讀、整理、比對史料，最後提出一份文化變遷的分析；另一位請 AI 在半天內產出一篇結構嚴整、引證豐富的研究報告。若只看文章的形式，兩者可能相去不遠。然而，我們可以問：這兩篇文章究竟在什麼意義上具有相同的知識價值？</p>
+<p>問題不應簡化為人寫的比較可信、機器寫的比較危險。人類也會誤引、選擇性取證、受制於理論偏好；AI 也可能提出有用的新觀察，協助我們找出過去未見的資料。真正需要辨別的是<strong>成果的表面品質、產生它的程序，以及支持它的證據與理由</strong>。</p>
+<div class="quote">AI 可以降低生成候選知識的成本，但不必然同步降低建立可靠知識的成本。</div>
+<p>這是一個可檢驗的研究假說，而非關於 AI 能力的宿命論。研究的中介技術一直在變：印刷、搜尋引擎、數位語料庫、統計軟體，都重新分配了研究者的時間。生成式與代理式 AI 的特殊之處，在於它開始介入原來我們視為研究本體的活動，例如問題形成、解釋、假說生成、論證及修訂。</p>
+<div class="inset"><div class="label">開場討論 · 5 分鐘</div><p>如果兩份研究報告結論完全相同，一份有完整可查的資料和分析記錄，另一份沒有，你願意在自己的論文中引用哪一份？若後者其實是正確的，你的選擇會改變嗎？</p></div>
+</section>
+<section id="shift"><div class="kicker">I · From prediction to agency</div><h2>從預測到行動：研究勞動的重新分配</h2>
+<p>AI 的發展不是幾個彼此取代的世代。符號推理、統計學習與神經網路至今仍共同存在。以下以研究能力的變化，而非模型排行榜，整理近年幾個關鍵轉折。</p>
+<figure><div class="steps"><div class="step"><b>辨識與預測</b><small>分類、資訊擷取、統計建模<br>把材料轉成可分析的特徵</small></div><div class="step"><b>生成與表徵</b><small>LLM、向量表徵、多模態<br>生成候選文字與跨材料對應</small></div><div class="step"><b>推理與工具使用</b><small>搜尋、程式執行、計算<br>透過外部資訊反覆修訂</small></div><div class="step"><b>代理與協作</b><small>任務分解、狀態管理、協調<br>串接研究流程</small></div></div><figcaption class="caption">能力可以疊加，並非歷史上整齊劃一的四個階段。模型能執行研究任務，不等於已經通過知識檢驗。</figcaption></figure>
+<h3>從語言生成到研究代理</h3>
+<p>以 Transformer 為基礎的語言模型透過學習大量語言資料，建立可泛化的分布式表徵與生成能力。<cite><a href="#r1">[1]</a></cite> 但單純的生成模型不必然接觸目前的原始資料；加入檢索、工具與外部環境回饋後，模型可根據新資訊修訂輸出。ReAct 是早期代表性研究之一，展示了將語言推理與外部行動交錯安排的方式。<cite><a href="#r2">[2]</a></cite></p>
+<p>所謂 agentic AI（代理式 AI），在本課程中指模型與工具、狀態及控制流程結合，使系統能為完成某一目標反覆規劃、執行、檢查與調整。它可以由單一模型組成，也可以建立多個具有不同任務的代理人；角色數目並不等於智慧或可靠性。</p>
+<h3>2026 年：研究自動化已經走到了哪裏？</h3>
+<div class="tablewrap"><table><thead><tr><th>研究</th><th>展示的能力</th><th>應保留的判斷</th></tr></thead><tbody>
+<tr><td><a href="https://doi.org/10.1038/s41586-026-10265-5">The AI Scientist</a><br>Lu 等（2026）</td><td>在機器學習研究環境中串接研究構想、程式、實驗、分析、論文撰寫與模擬審查。</td><td>工作流程自動化不等於每個研究問題有原創性、實驗無誤或結論可信。<cite><a href="#r3">[3]</a></cite></td></tr>
+<tr><td><a href="https://doi.org/10.1038/s41586-026-10644-y">Co-Scientist</a><br>2026</td><td>多代理提出、批判和修訂生物醫學假說，再由研究團隊進行實驗檢驗。</td><td>候選假說的生成與現實世界的驗證須區分；研究者和實驗設施依然重要。<cite><a href="#r4">[4]</a></cite></td></tr>
+<tr><td><a href="https://doi.org/10.1038/s41586-026-10652-y">Robin</a><br>2026</td><td>在實驗生物學中串接假說生成與資料分析，配合實驗迴路。</td><td>特定領域的證據不能直接外推到所有學科。<cite><a href="#r5">[5]</a></cite></td></tr>
+</tbody></table></div>
+<p>這些成果值得認真看待。它們不只是將文章寫得更流暢，而是嘗試把研究活動變成可程式化的工作流程。相應的風險也不只幻覺：如果每一步都依賴同一模型的假設、同一來源與同一類評分標準，便可能在高度流暢的產出中重複放大錯誤。</p>
+<p>Messeri 與 Crockett（2024）從科學知識生產的觀點提出「理解的幻覺」（illusions of understanding）：使用 AI 的研究者可能高估自己對現象、方法或證據的掌握；當研究社群過度集中於少數技術與視角時，又可能形成科學研究的單一文化。<cite><a href="#r6">[6]</a></cite> 這不是否定 AI，而是要求我們同時評估研究效率與知識多樣性。</p>
+</section>
+<section id="epistemology"><div class="kicker">II · From text to knowledge</div><h2>生成一個句子，不等於建立一項知識</h2>
+<p>在語言學的視角下，AI 可以產出一個有意義的陳述句，但陳述句所表達的命題是否成立，是另一回事。語言能力、世界事實與知識證成必須區分。一句合乎語法、用詞專業甚至極具說服力的話，完全可能是錯的；一個碰巧正確的答案，也未必經由可靠的方法得到。</p>
+<div class="inset"><div class="label">認識論的起點</div><p>傳統知識論曾以「有證成的真信念」（justified true belief）作為知識分析的出發點；Gettier 問題指出，即使具備真、相信及某些證成條件，也可能因認知運氣而不足以構成知識。<cite><a href="#r7">[7]</a></cite> 在本課程中不預先判定 LLM 是否擁有信念，而將焦點放在研究社群如何接受、檢驗與修訂機器生成的主張。</p></div>
+<p>至少有三種層次的問題值得區分。第一，語意層次：這句話究竟主張什麼？第二，認識論層次：有哪些證據和理由支持它？第三，社會制度層次：誰有權提出、修訂、認可或拒絕這項主張？科學知識並非完全出自個人心智，而有賴社群的批判與檢驗。Longino 的社會知識論提醒我們，批判能否真正改變研究結論，是研究客觀性的重要條件。<cite><a href="#r8">[8]</a></cite></p>
+<p>人文社會科學更必須注意，研究對象不只包括可辨認的事實，也包含人的價值、歷史脈絡與制度建構。一份檔案何時產生，可以查證；某篇文獻如何保存，可以溯源；而它對一個時代的意義如何理解，則有待論證，可能存在多個可辯護的詮釋。多元詮釋不意味所有說法同樣有效。</p>
+</section>
+<section id="six"><div class="kicker">III · Epistemic assurance</div><h2>知識品質的六個檢視面向</h2>
+<p>下列架構是本工作坊綜合認識論、科學研究方法、AI 評測與資料來源標準所提出的<strong>操作性教學框架</strong>，並非單一領域的既定分類或國際標準。六個面向彼此交疊；特別是工程領域的 verification 與 validation 常有特定含義，本課程以研究主張、資料與方法為檢視對象。</p>
+<div class="matrix"><div><b>Evaluation</b>評估<small>品質是否達到目的與標準？</small></div><div><b>Verification</b>查證<small>具體主張、引文及運算是否正確？</small></div><div><b>Validation</b>效度檢驗<small>方法與推論是否適用於研究目標？</small></div><div><b>Grounding</b>實據奠基<small>主張與哪些觀察、材料或外部狀態相連？</small></div><div><b>Justification</b>證成<small>證據為何足以支持此結論？</small></div><div><b>Provenance</b>來源及歷程溯源<small>何人、何時、以何種程序產生？</small></div></div>
+<div class="dimension"><h3>1. Evaluation｜評估</h3><p class="question">How good is the outcome, for whom, and according to which criteria?</p>
+<p>評估是依研究目的與標準判斷成果品質。例如一個詞義標註系統的準確率、一份歷史研究的原創性、一篇政策分析的論證清楚程度。量化指標、同行評審及研究參與者的回饋，都可能是評估的一部分。</p>
+<p>評估不是自然而中立的數值。設計 benchmark 時，資料的涵蓋範圍、評分面向與判準都反映研究者的選擇；在多元詮釋的任務中，與標準答案一致程度可能只反映與某一種研究典範一致的程度。<strong>高分不必然代表所有主張正確，更不代表研究問題本身值得研究。</strong></p>
+<div class="inset"><span class="label">例：文學研究</span><p>AI 對小說的解讀可獲得高可讀性及連貫性評分，但評審仍需分開檢視文本掌握、理論原創性、反例處理與文化脈絡。不要把語言流暢程度當作總品質的代理變項。</p></div></div>
+<div class="dimension"><h3>2. Verification｜查證</h3><p class="question">Is this specific claim correct, and how can we check it?</p>
+<p>查證以可明確提出的主張為單位：一篇文獻是否存在？作者、出版年與引用頁碼是否正確？統計量是否可由資料和程式重新算出？史料真的記錄了所聲稱的事件嗎？這類問題通常可以設計具體的比對程序。</p>
+<p>引用存在、引文內容正確，以及引文能支持結論，仍是不同的事情。Gao 等人（2023）在 ALCE 評測中將生成文字品質、答案正確性與引用品質分開處理，提供了將引用作為可檢驗對象的具體案例。<cite><a href="#r9">[9]</a></cite> 對無法取閱原文的文獻，應標記查證不足，而非讓 AI 猜出頁碼。</p>
+<p>查證的結果不必只有真／假二值分類；也可以是支持、反駁、部分支持、尚無足夠證據或互相衝突。尤其在歷史研究中，「未發現」與「從未發生」不可混同。</p></div>
+<div class="dimension"><h3>3. Validation｜效度檢驗</h3><p class="question">Are we measuring or investigating what we intend to investigate?</p>
+<p>工程上常將 validation 與是否符合預定使用情境連結；在人文社會研究中，這個問題尤其涉及建構效度（construct validity）。例如「政治極化」「寂寞」「社會資本」都不是可直接從資料欄位讀取的物件；研究者要先建立概念，再選擇可觀察的操作化指標（operationalization）。</p>
+<p>一個模型將負面措辭分類得很準，並不能因此宣稱它可以衡量寂寞。後者需要界定概念、檢查例子和反例、比較其他測量方式，並考察不同群體或時代的適用性。Jacobs 與 Wallach（2021）將這類測量問題引入機器學習公平性研究；Piper（2026）在計算人文研究中也主張理論應深入構念、提示設計與評估過程。<cite><a href="#r10">[10]</a> <a href="#r11">[11]</a></cite></p>
+<div class="inset"><div class="label">Verification vs. Validation</div><p>你可以驗算三百則貼文的「負面情緒平均分數」完全正確（verification），卻無法因此確認這個分數代表一個社會群體的焦慮程度（validation）。前者檢查執行是否正確，後者追問研究操作能否回答原來的問題。</p></div></div>
+<div class="dimension"><h3>4. Grounding｜實據奠基</h3><p class="question">What anchors this claim to a source, an observation, or the world?</p>
+<p>Grounding 在 AI 中可廣泛涉及語言、感知與外部環境的連結；這裡採用較狹義的研究實作定義：一項主張能否連結到具體可定位的材料、觀察或資料。例如史料影像的特定頁面與字句、訪談逐字稿中的發言、原始問卷或可重算的統計資料。若研究使用跨語言翻譯，原文、譯文與翻譯決策也應保留。</p>
+<p>RAG（retrieval-augmented generation）提供將外部材料帶進模型生成程序的一種方式，但 retrieved（被檢索到）不等於 relevant（相關），relevant 不等於 supportive（足以支持）。一個有連結的答案仍可能依賴錯誤來源、片段化上下文或選擇性取證。</p>
+<p>在人文研究中，grounding 還需要語境約束：文本的朝代、文類、作者、語域與版本。只有「找到同一個字」遠遠不夠。</p></div>
+<div class="dimension"><h3>5. Justification｜證成</h3><p class="question">Why does the evidence warrant this conclusion rather than an alternative?</p>
+<p>證成研究證據與研究主張之間的推論關係。同樣的資料，可能支持不同的解釋；研究者需呈現必要的前提、排除哪些反例，以及承認推論所能抵達的邊界。證成不等於要求 AI 提供一段語氣自信的「思考過程」。</p>
+<p>例如，史料出現某個詞彙的頻率提高，可能源於概念變遷，也可能只是留存文獻增多、文類比例改變、譯本重複或資料庫收錄差異。要證成語意變遷，需要提出能區辨這些解釋的證據，而不只是漂亮的趨勢圖。</p>
+<div class="inset"><div class="label">論證微結構</div><p><strong>主張（claim）</strong>：在什麼範圍內提出何種判斷？<br><strong>證據（evidence）</strong>：哪些資料支持它？<br><strong>推論依據（warrant）</strong>：為何這些資料足以支持主張？<br><strong>限制及反證（qualifiers &amp; rebuttals）</strong>：哪些條件可能削弱或推翻結論？</p></div></div>
+<div class="dimension"><h3>6. Provenance｜來源及歷程溯源</h3><p class="question">Where did the evidence and the output come from, and how were they transformed?</p>
+<p>Provenance 不只是參考書目。它包含資料從哪裡來、使用的版本、資料如何轉換、誰進行了哪些操作、哪些人或模型參與分析，以及結果如何被修訂。W3C PROV 資料模型以 entity（實體）、activity（活動）及 agent（代理者）等概念表達來源關係。<cite><a href="#r12">[12]</a></cite></p>
+<p>例如一張歷史詞頻曲線，需要能回溯到語料版本、時間分期、OCR 校訂、斷詞方式、重複文本處理、統計程式及圖表產出。資料聲明（data statements）有助於說明語言材料的人群與適用範圍；可重現性（reproducibility）則要求在已知資料及計算條件下取得一致結果。<cite><a href="#r13">[13]</a> <a href="#r14">[14]</a></cite></p>
+<p>雲端模型可能更新或無法取得確切 checkpoint，即使保留提示、模型名稱和時間戳，也不能保證完全重現。來源紀錄應明示不可知的環節。此外，含敏感個資的原始材料與對話記錄不能為了可稽核性而不加限制地公開；應分級存取、最小化揭露。</p></div>
+<div class="inset warning"><div class="label">不可互相替代的六個判斷</div><p>有來源不等於來源真確；事實真確不等於測量有效；測量有效不等於推論成立；推論成立的個別案例不等於整份研究品質優良；流程可追溯也不等於每個環節做對了。六個條件有交互影響，但不宜壓縮成單一分數。</p></div>
+</section>
+<section id="case"><div class="kicker">IV · Case studies</div><h2>一個研究問題，六種不同的失誤</h2>
+<p>以歷時語意研究為例，我們想問：「古典漢語的『寂寞』是否主要表達負面情緒？」這既是語言問題，也是文化史問題。如果直接要求 AI 生成答案，它可能提出動人的跨時代差異敘事。然而，首先要處理的是研究對象：寂寞指的是詞形、詞義、描述的情感狀態，還是社會上的孤立？</p>
+<div class="inset"><div class="label">示意材料 · 以下皆為教學用擬造句與虛構計數，非古籍引文或實證成果</div><div class="tablewrap"><table><thead><tr><th>材料</th><th>可能讀法</th><th>應考察</th></tr></thead><tbody><tr><td>山居寂寞，塵念漸息。</td><td>清靜、遠離世俗</td><td>修行或隱逸語境？</td></tr><tr><td>故人久別，寂寞難言。</td><td>缺乏陪伴的苦楚</td><td>離別與情緒的關係？</td></tr><tr><td>古寺寂寞，無人往還。</td><td>環境荒寂</td><td>描述環境還是主體情緒？</td></tr></tbody></table></div>
+<p>假設模型在同一批 100 則文本中，將 60 則判為負面；助教標註為 35 則。這兩個數字的差異只提供追問的起點，不能直接宣稱助教正確、模型有偏，也不能直接連到整個歷史時期。</p></div>
+<div class="exercise"><h3>知識診斷：逐層拆解</h3><p class="small">選擇一個面向。不同面向可能同時有問題；以下顯示其主要診斷。</p><div id="caseTabs" class="tabs" aria-label="診斷面向"></div><div id="caseResult" class="result" aria-live="polite">請選擇要檢視的面向。</div><noscript><p>評估：檢查分詞與標註品質；查證：核對原文及計數；效度：檢查負面情緒是否適合刻畫寂寞；實據：回到完整上下文；證成：排除文類比例變化等競爭解釋；溯源：保留語料及模型版本。</p></noscript></div>
+<h3>跨學科遷移：同一套架構，不同的證據規則</h3>
+<div class="tablewrap"><table><thead><tr><th>領域／問題</th><th>可能的失誤</th><th>適合的檢核</th></tr></thead><tbody>
+<tr><td>歷史學：某政策引起移民增加？</td><td>時間先後被直接解讀為因果。</td><td>比較檔案與統計來源，找其他政策及同期事件；檢查因果論證。</td></tr>
+<tr><td>社會學：社群留言呈現青年政治態度？</td><td>平台用戶的言論被外推至全體青年。</td><td>抽樣偏差、群體代表性、態度測量及替代資料。</td></tr>
+<tr><td>文學：某作品表達特定性別立場？</td><td>敘事者、角色與作者聲音混同。</td><td>精讀、敘事學界定、反例片段，以及其他詮釋的比較。</td></tr>
+<tr><td>法學：某規範適用於特定個案？</td><td>引用有效規範卻跳過例外條款及構成要件。</td><td>核對規範版本、案件事實、適用條件及論證關係。</td></tr>
+<tr><td>藝術史：圖像姿態顯示文化傳播？</td><td>模型視覺相似度被當作歷史影響的證明。</td><td>作品年代、媒材、傳播史、圖式與其他可能來源。</td></tr>
+</tbody></table></div>
+<p>六個面向提供共同的檢視語彙，但不是統一各學科研究方法的企圖。史料批判、詮釋學、社會科學測量與因果推論，各有其不可替代的學術傳統。</p>
+</section>
+<section id="architecture"><div class="kicker">V · Verification by design</div><h2>讓驗證機制不依附於生成系統</h2>
+<p>生成與查核可由同一模型分別執行，但這只能提供有限程度的分離。如果生成者與查核者共享資料、模型權重、提示中的假設，甚至已讀過彼此的結論，兩者可能有高度相關的錯誤。因此「兩個 AI 都同意」不能直接當作兩份獨立證據。</p>
+<figure><div class="split"><div class="lane"><h4>自我確認的流程</h4><div class="node">生成模型<br>產出主張</div><div class="arrow">↓</div><div class="node">同模型檢查<br>原先的論證</div><div class="arrow">↓</div><div class="node">生成最終報告</div><p class="caption">可作為低成本初篩，但可能延續同一盲點。</p></div><div class="lane"><h4>證據約束的流程</h4><div class="node">生成模型<br>提出候選主張</div><div class="arrow">↓</div><div class="node">獨立取得原文／資料<br>重新計算、尋找反例</div><div class="arrow">↓</div><div class="gate">通過檢核才接受<br>不足則降級、修正或保留</div><p class="caption">獨立性來自證據、程序及治理，不只是代理人的名字。</p></div></div><figcaption class="caption">工作坊建議的研究流程架構：生成系統與驗證系統在功能上分離，並依任務採用可稽核的外部限制。</figcaption></figure>
+<p>在主張層次，我們可以將可稽核的研究物件表示為：</p>
+<div class="inset" style="text-align:center"><p style="font-family:LMRoman,Georgia,serif;font-size:1.3rem">K = ⟨ C, E, M, J, P, U, S ⟩</p><p class="small">Claim · Evidence · Method · Justification · Provenance · Uncertainty · Status</p><p>主張、證據、方法、證成、溯源、不確定性、檢核狀態</p></div>
+<p>這是教材提出的一種資料組織方式，而不是知識的充分必要條件或新的數學定理。其價值在於避免整份論文被視為不可分割的一段文字；每一項重要主張都應可附上其支持、反駁、方法與歷程。不同狀態可以包含待查證、部分支持、支持、反駁、證據衝突。</p>
+<h3>生成速度與查核能力的失衡</h3>
+<p>若候選主張的產量迅速增加，但研究者的查核能力沒有同步擴張，未查核材料便可能積累。以下僅是一個教學用算術模型，不是 AI 效能測試，也不假設已查核的項目必然為真。</p>
+<div class="exercise"><div class="controls"><div class="control"><label for="gen">每日生成候選主張</label><output id="genV" for="gen">100</output><input type="range" min="10" max="500" step="10" value="100" id="gen"></div><div class="control"><label for="capacity">每日可完成查核的主張</label><output id="capV" for="capacity">30</output><input type="range" min="10" max="500" step="10" value="30" id="capacity"></div><div class="control"><label for="days">工作日</label><output id="dayV" for="days">5</output><input type="range" min="1" max="20" value="5" id="days"></div></div>
+<div class="stats" aria-live="polite"><div class="stat">累計產出<strong id="total">500</strong></div><div class="stat">完成查核<strong id="checked">150</strong></div><div class="stat">待查核<strong id="backlog">350</strong></div></div><div class="bar" role="img" id="auditBar" aria-label="30% 完成查核，70% 待查核"><span class="passed" style="width:30%"></span><span class="missed" style="width:70%"></span></div><div class="legend"><span><i class="swatch" style="background:var(--teal)"></i>已完成查核（不等於已通過）</span><span><i class="swatch" style="background:var(--rust)"></i>待查核</span></div><p class="caption">假設初始庫存為零、產出與查核能力固定、無重複查核、每項成本相同，且同日即可查核。待查核量 = 工作日 × max(0, 日產量 − 日查核量)。</p></div>
+<p>具體來說，研究系統可將查核工具置於生成流程之外：文獻存在性用書目或原始出版網站比對；引用支撐度回到原文片段；統計值由重新執行的程式計算；測量效度由專家、資料及替代測量檢驗；詮釋及論證則引入具有不同理論立場的批判者。NIST 也已將嵌入代理流程的查核探針列為研究方向。<cite><a href="#r15">[15]</a></cite></p>
+</section>
+<section id="future"><div class="kicker">VI · Research and assessment</div><h2>學術成果不再只是論文</h2>
+<p>若 AI 能大幅降低撰寫合格論文的成本，單純用發表篇數衡量研究貢獻就更需要反思。不過，以研究歷程取代成果也有風險：歷程可能被大量自動生成，完整的操作紀錄也未必等於有洞見的研究。合理的想像，是把研究成果和其可檢核的證據結構一起納入評量。</p>
+<div class="tablewrap"><table><thead><tr><th>既有關注</th><th>可增加的關注</th></tr></thead><tbody><tr><td>文章論述及結論</td><td>主張、證據、推論與限制的對應關係</td></tr><tr><td>資料規模與模型分數</td><td>資料代表性、理論適切性、跨情境效度</td></tr><tr><td>研究結論是否有趣</td><td>是否能排除替代解釋、辨識反例與修正主張</td></tr><tr><td>研究產出數量</td><td>知識貢獻、可重製資源、可稽核性與知識多樣性</td></tr></tbody></table></div>
+<p>同儕評審也可以從「整份論文值不值得接受」往細部的知識單元靠近。這呼應以可重算、可追溯及可批判性檢驗的數位研究物件作為共同資源的方向；它不能取代同行評議，反而讓批判更有明確對象。</p>
+<h3>人文學科的嚴格角色</h3>
+<p>人文研究不可被定位為在技術完成之後附加倫理的裝飾。語言學能釐清模型究竟如何切分、表徵與使用概念；歷史學能揭示同一詞語在不同時代未必具有同一意義；哲學能檢驗推論的前提與證成；文學、藝術史及文化研究則讓我們看見表徵的觀點性、脈絡性與多義性。社會科學的測量與因果方法可以區分可觀察訊號與研究者真正關心的構念。</p>
+<p>一個人文 AI 研究環境應能保留這些差異，讓工具服務於研究問題，而不是反過來讓研究者選擇模型比較擅長回答的問題。CHAI 的本地運算環境在此具有方法論意義：它有機會讓研究團隊對模型版本、材料邊界、分析程序及敏感資料的流向擁有更高的自主性。只是本地部署本身並不保證安全、有效、可重現或文化適切。</p>
+<div class="quote">研究者的角色不只是產生更好的答案，也包括建立讓答案可以被質疑、查驗、修正乃至拒絕的條件。</div>
+</section>
+<section id="lab"><div class="kicker">VII · A bridge to practice</div><h2>下午實作的起點：主張紀錄表</h2>
+<p>請先把自己的研究問題轉化為一個範圍有限、可以檢查的候選主張。下午讓 AI 協助研究時，每一組至少保留三項重要主張的紀錄；明日上午將以這些記錄為材料，反向理解模型和代理流程。</p>
+<div class="exercise ledger"><h3>Claim ledger · 研究主張紀錄</h3><p class="small">以下是本機練習表單，不會送出資料。下載 JSON 可用於後續整理，請避免填入敏感個資。</p>
+<label for="cl">研究主張／範圍</label><textarea id="cl" placeholder="在何種語料、群體、時間或理論條件下，主張什麼？"></textarea>
+<label for="ev">原始證據／反例</label><textarea id="ev" placeholder="原始文件、資料定位、支持與反駁證據"></textarea>
+<label for="me">方法與效度風險</label><textarea id="me" placeholder="如何操作化？方法適用的條件？"></textarea>
+<label for="ju">證成及可能替代解釋</label><textarea id="ju" placeholder="證據為何支持這項主張？尚未排除什麼？"></textarea>
+<label for="pr">溯源紀錄</label><textarea id="pr" placeholder="模型、日期、資料版本、提示、工具、人工修訂及限制"></textarea>
+<label for="un">不確定性／待辦</label><textarea id="un" placeholder="有哪些未知？下一步要如何驗證？"></textarea>
+<label for="st">檢核狀態</label><select id="st"><option>待查證</option><option>部分支持</option><option>支持（目前證據）</option><option>反駁</option><option>證據衝突</option></select>
+<div class="actions"><button id="download" class="button">匯出主張紀錄 JSON</button><button id="reset" class="button">清空表單</button></div><p id="ledgerMsg" class="small" role="status"></p></div>
+<div class="inset"><div class="label">下午小組研究建議</div><p>以同一個公開、可取閱的小型材料集，分別比較直接生成、代理流程、代理流程加獨立檢核。三種流程應限制相同研究問題及材料範圍，並記錄耗時、成本及處理過的主張；若並非隨機分派、參與者專長不同，僅作教學示範而不作因果推論。</p><p>明日討論時，除研究結論，請帶來一個 AI 出錯或改變你原先想法的例子、一項尚未驗證的主張，以及一項你認為不應委託 AI 決定的學術判斷。</p></div>
+</section>
+<section id="teaching"><div class="kicker">Teaching notes</div><h2>第一日上午的教學節奏</h2>
+<p>以三小時計算；實際時段、休息及討論長度可再依主辦方安排調整。</p>
+<div class="tablewrap"><table><thead><tr><th>相對時間</th><th>內容</th><th>教學活動</th></tr></thead><tbody><tr><td>00:00–00:12</td><td>研究瓶頸與開場問題</td><td>比較兩篇報告，請老師提出信任條件。</td></tr><tr><td>00:12–00:35</td><td>AI 發展與研究自動化</td><td>從辨識、生成走向工具與代理；討論真實案例的限制。</td></tr><tr><td>00:35–00:55</td><td>從文本到知識</td><td>辨別真確、證成與認知運氣。</td></tr><tr><td>00:55–01:30</td><td>六個知識保證面向</td><td>著重 verification／validation 的區分，以及 grounding／provenance。</td></tr><tr><td>01:30–01:40</td><td>休息</td><td>—</td></tr><tr><td>01:40–02:10</td><td>跨領域案例診斷</td><td>將共同案例改寫到自己的學科。</td></tr><tr><td>02:10–02:35</td><td>驗證架構與查核瓶頸</td><td>互動比較產量與查核能力；討論如何設計獨立驗證。</td></tr><tr><td>02:35–02:55</td><td>研究主張紀錄</td><td>每人提出一個研究問題與候選主張，填寫紀錄表。</td></tr><tr><td>02:55–03:00</td><td>總結與實作交接</td><td>各組帶著研究問題進入下午實驗。</td></tr></tbody></table></div>
+<div class="inset"><div class="label">學習成果</div><p>完成上午課程後，參與者能夠分辨六個知識保證面向、指出 AI 生成研究成果的主要風險、建立候選主張的可查核紀錄，並為自己的研究選擇恰當的證據、效度及論證檢核方式。</p></div>
+</section>
+<section id="references"><div class="kicker">References &amp; further reading</div><h2>文獻與延伸閱讀</h2><p class="small">核心研究文獻、方法論與官方標準。優先閱讀 Messeri &amp; Crockett（2024）、Piper（2026）及 Gao 等（2023）。</p>
+<ol class="refs">
+<li id="r1">Vaswani, A. et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need.</a> NeurIPS. — Transformer 架構。</li>
+<li id="r2">Yao, S. et al. (2023). <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models.</a> ICLR. — 推理與外部行動的交織。</li>
+<li id="r3">Lu, C. et al. (2026). <a href="https://doi.org/10.1038/s41586-026-10265-5">Towards end-to-end automation of AI research.</a> Nature, 651, 914–919. — AI Scientist 的整合研究流程。</li>
+<li id="r4"><a href="https://doi.org/10.1038/s41586-026-10644-y">Accelerating scientific discovery with Co-Scientist.</a> (2026). Nature, 655, 487–496. — 多代理假說生成與改進、實驗檢驗。</li>
+<li id="r5"><a href="https://doi.org/10.1038/s41586-026-10652-y">A multi-agent system for automating scientific discovery.</a> (2026). Nature. — Robin 與實驗生物學研究流程。</li>
+<li id="r6">Messeri, L., &amp; Crockett, M. J. (2024). <a href="https://doi.org/10.1038/s41586-024-07146-0">Artificial intelligence and illusions of understanding in scientific research.</a> Nature, 627, 49–58. — 研究效率的認知與社群風險。</li>
+<li id="r7"><a href="https://plato.stanford.edu/entries/knowledge-analysis/">The Analysis of Knowledge.</a> Stanford Encyclopedia of Philosophy. — 真信念、證成與 Gettier 問題。</li>
+<li id="r8">Longino, H. E. (1990). <em>Science as Social Knowledge</em>. Princeton University Press. 參考 <a href="https://plato.stanford.edu/entries/femapproach-analytic/">Stanford Encyclopedia of Philosophy: Analytic Feminism</a> 對其觀點的介紹。— 科學社群的批判與知識規範。</li>
+<li id="r9">Gao, T., Yen, H., Yu, J., &amp; Chen, D. (2023). <a href="https://aclanthology.org/2023.emnlp-main.398/">Enabling Large Language Models to Generate Text with Citations.</a> EMNLP. — 引用支持度、答案與生成品質的評估。</li>
+<li id="r10">Jacobs, A. Z., &amp; Wallach, H. (2021). <a href="https://arxiv.org/abs/1912.05511">Measurement and Fairness.</a> FAccT. — 構念、操作化、測量與公平性。</li>
+<li id="r11">Piper, A. (2026). <a href="https://doi.org/10.1017/chr.2026.10039">A theory-first approach toward using generative AI for humanities research.</a> Computational Humanities Research, 2, e18. — 人文研究的理論優先方法。</li>
+<li id="r12">W3C (2013). <a href="https://www.w3.org/TR/prov-dm/">PROV-DM: The PROV Data Model.</a> W3C Recommendation. — 機器可讀的來源紀錄。</li>
+<li id="r13">Bender, E. M., &amp; Friedman, B. (2018). <a href="https://aclanthology.org/Q18-1041/">Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science.</a> TACL. — 語言資料的來源、範圍及適用群體。</li>
+<li id="r14">National Academies of Sciences, Engineering, and Medicine (2019). <a href="https://doi.org/10.17226/25303"><em>Reproducibility and Replicability in Science.</em></a> National Academies Press. — 可重現性及重複研究。</li>
+<li id="r15">NIST. <a href="https://www.nist.gov/programs-projects/building-evaluation-probes-agentic-ai">Building Evaluation Probes into Agentic AI.</a> — 代理工作流程內的評估探針；研究計畫，不等同已驗證的通用標準。</li>
+</ol></section>
+<nav class="chapter-nav" aria-label="相鄰單元"><a href="index.html"><small>課程導覽</small><strong>返回課程首頁</strong></a><a href="AI_Agentic_Research_Workshop.html"><small>下一單元 · 第一日 · 下午</small><strong>一鍵研究</strong></a></nav><footer class="footer">研究與教學教材 · 六面向架構為課程提案 · 案例及互動數值除明示文獻者外均為教學示意。<br>頁面不依賴線上程式庫；字型使用裝置可用的襯線字體，外部文獻連結需要網路。</footer>
+</main></div>
+<script src="assets/module-1.js"></script><script src="assets/site.js"></script></body></html>

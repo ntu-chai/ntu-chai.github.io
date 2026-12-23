@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一鍵研究｜從研究助理到代理式研究</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/module-2.css"><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip-link" href="#main-content">跳至主要內容</a><header class="site-header"><div class="topline"><a class="brand" href="index.html"><span class="brand-mark">CHAI</span><span class="brand-copy">AI 與人文社會知識生產<small>Humanities AI Co-Intelligence</small></span></a><span class="edition">開放教材 · 2026</span></div><nav class="course-nav" aria-label="課程導覽"><a href="index.html">課程首頁</a><a href="AI_Knowledge_Production_Module1.html"><span class="nav-num">01</span>知識與方法論</a><a href="AI_Agentic_Research_Workshop.html" aria-current="page"><span class="nav-num">02</span>代理式研究</a><a href="AI_Researcher_Anatomy_Module1.html"><span class="nav-num">03</span>模型如何運作</a><a href="AI_Mechanistic_Interpretability_Module1.html"><span class="nav-num">04</span>解釋與評量</a><a href="Instructor_Guide.html">講師手冊</a></nav></header>
+<div class="layout"><nav class="nav" aria-label="章節目錄"><p>本單元目錄</p><a href="#overview">開始前</a><a href="#materials">共同研究材料</a><a href="#protocol">三種研究流程</a><a href="#prompts">可直接執行的提示</a><a href="#audit">獨立查核與同儕評閱</a><a href="#console">研究紀錄及匯出</a><a href="#extension">自由研究與本地部署</a><a href="#facilitator">講師使用指南</a><button class="button" onclick="window.print()">列印／另存 PDF</button></nav>
+<main id="main-content"><div class="module-path"><a href="index.html">課程首頁</a><span aria-hidden="true">/</span><span>第一日 · 下午 · 單元 2</span></div>
+<div class="hero"><div class="eyebrow">AI and Knowledge Production in the Humanities and Social Sciences</div><h1>一鍵研究</h1><p class="subtitle">從研究助理到代理式研究</p><p class="en">One-click Research: From Research Assistants to Agentic Research</p><p class="lede">如果把問題交給 AI，它能規劃、讀取材料、分析、論證、修訂，最後產出一份研究報告。我們今天不只要體驗這種能力，更要找出哪些環節仍需要研究者的判斷。</p><p class="meta">接續上午〈當知識可以被生成〉 · 不需程式背景 · 建議 180 分鐘<br>國立臺北大學工作坊版本 / CHAI 本地研究工作坊可延伸使用 · 2026-12-22</p></div>
+<section id="overview"><div class="kicker">Before we begin</div><h2>今天不是比誰寫得快</h2><p>上午我們以評估（evaluation）、查證（verification）、效度檢驗（validation）、實據奠基（grounding）、證成（justification）及溯源（provenance）檢視 AI 生成的知識。下午要把六個面向變成研究行動。</p><div class="inset"><div class="label">實作問題</div><p>在相近的材料與時間條件下，直接生成、代理式工作流程，以及額外的獨立查核，會如何改變研究成果的品質、可追溯性與研究者投入的時間？</p><p class="small">這是教學探索，而非已經設計完備的科學實驗。工具、模型、研究者背景與額外時間都可能影響差異。</p></div>
+<div class="steps"><div class="step"><b>讀材料</b><small>界定概念、辨識證據</small></div><div class="step"><b>執行研究</b><small>使用分配的 AI 流程</small></div><div class="step"><b>互相查核</b><small>把主張還原到資料</small></div><div class="step"><b>反思與修訂</b><small>保留可比較的成果</small></div></div>
+<h3>課前準備</h3><p>兩至四人一組，至少一台能操作 AI 聊天介面或研究代理的電腦。使用自己的合法帳號，不共用密碼或金鑰。先將共同材料下載成文字檔。若部分帳號不支援代理模式，依下方「可替代流程」操作，並在紀錄表標示。</p>
+<div class="two"><div class="inset"><div class="label">Chat / Deep Research</div><p>適合不具程式背景的參與者。一般聊天模式可用於 A；若介面提供 Deep Research 或代理工具，則可用於 B、C。</p></div><div class="inset"><div class="label">Local AI</div><p>若有 CHAI 本地模型環境，可使用相同語料與輸出格式。手動串接角色提示是一種流程模擬，並不代表代理已經自動協作。</p></div></div>
+</section>
+<section id="materials"><div class="kicker">I · Common evidence</div><h2>共同研究案例：獨處是否等於寂寞？</h2>
+<p>研究者常將孤獨、寂寞、孤立、獨處等概念混同，但它們分別可能涉及主觀感受、社會關係、客觀處境、價值及文化詮釋。這是一個適合人文與社會科學共同討論的小型研究問題。</p>
+<p class="question">研究問題：在下列唐詩文本中，何種語言線索支持或限制我們將「獨處」詮釋為情感上的寂寞？</p>
+<p>共同材料刻意選取對照鮮明的作品，不是唐詩的隨機或代表性樣本。我們只分析這六件作品中的指定段落；不能據此估計唐代的情緒分布，更不能直接比較古今民族文化。下列 ID 是本教材編定的定位碼，不是原始版本的行號。</p>
+<div class="actions noprint"><button class="button primary" id="saveCorpus">下載共同材料 TXT</button><button class="button" id="copyCorpus">複製共同材料</button><span id="corpusStatus" class="small" role="status"></span></div>
+<div id="corpusGrid" class="corpus-grid"></div>
+<noscript><p>此頁的材料與提示工具需要啟用 JavaScript。若不能使用，請向講師索取 TXT 共同材料檔。</p></noscript>
+<p class="caption">原詩為公有領域作品，文字核對自中文維基文庫（擷取日期 2026-12-22）；本材料保留指定字形與標點。P04 僅取詩首四句，P06 只取第一與第三聯，兩處均明示節錄範圍。古籍異文與版本差異仍可成為未來研究。</p>
+<div class="inset"><div class="label">先讀，不問 AI · 5 分鐘</div><p>找出一處具體描寫單獨活動的詞句、一處明確的情緒描寫，以及一處可能無法判斷的例子。請保留自己原本的理解，稍後比較 AI 有沒有改變你的看法。</p></div>
+<h3>共同研究任務與交付格式</h3><p>每組提交一份約 300–500 字的短報告，以及三個具體、彼此可區辨的主張。三個主張各自附原文定位、原句、推論依據、限制或替代解釋。可以提出不同讀法，不必尋求唯一的標準詮釋。</p>
+<div class="tablewrap"><table><thead><tr><th>觀念</th><th>暫定操作化</th><th>不可直接推出</th></tr></thead><tbody><tr><td>獨處 / solitude</td><td>文本描述單獨活動或缺乏共同活動者。</td><td>必然不愉快、必然自願。</td></tr><tr><td>寂寞 / loneliness</td><td>文本支持因陪伴不足或關係失落而產生的主觀感受；若無足夠線索，保留判斷。</td><td>單獨出現便一定寂寞。</td></tr><tr><td>負面情緒 / negative affect</td><td>可定位的悲愁、不適等情緒描寫。</td><td>具有負面情緒必然源於孤立。</td></tr><tr><td>場所荒寂 / environmental emptiness</td><td>人跡、聲音、活動等環境狀態。</td><td>環境空寂等於人物心理寂寞。</td></tr></tbody></table></div>
+<p class="caption">上述定義是這次小型研究的工作規約，不是普遍適用的心理診斷標準或古漢語詞義定義。若欲修改定義，須清楚記錄變更及其影響。</p>
+</section>
+<section id="protocol"><div class="kicker">II · Research design</div><h2>三種流程：同一個研究問題</h2>
+<p>講師在開始前以抽籤方式將小組分派為 A、B、C。各組使用共同材料與交付格式，研究階段均 45 分鐘（未完成也記錄）。盡可能使用相同基礎模型；若產品不允許固定模型，直接記錄差異。第一次成果交出後，另行安排共同同儕評閱，避免把後測評閱混進流程定義。</p>
+<div class="three"><div class="lane condition a"><div class="condition-letter">A</div><h3>直接生成</h3><p class="small">Direct generation</p><div class="node">共同問題＋材料</div><div class="arrow">↓</div><div class="node">單次提示</div><div class="arrow">↓</div><div class="node">首次研究報告</div><p>不用搜尋或外部工具、不追問修訂；原樣保留首次有效回答。若首答未遵循格式，記錄缺失，不要求重新生成。</p></div><div class="lane condition b"><div class="condition-letter">B</div><h3>代理式研究</h3><p class="small">Agentic research</p><div class="node">目標及資料限制</div><div class="arrow">↓</div><div class="node">計畫 → 讀取 → 分析 → 批判 → 調整</div><div class="arrow">↓</div><div class="node">研究報告</div><p>使用一鍵工作流程，或依序串接角色提示。允許一次內部修訂，不加入獨立的人工驗證。</p></div><div class="lane condition c"><div class="condition-letter">C</div><h3>代理＋獨立查核</h3><p class="small">Agentic + verification</p><div class="node">與 B 相同的生成流程</div><div class="arrow">↓</div><div class="node">封存初稿，獨立檢核</div><div class="arrow">↓</div><div class="gate">附查核記錄的修訂稿</div><p>不同的組員或新對話先回到原文查證，再把查核結果交給原流程修訂；保留前後兩份成果。</p></div></div>
+<div class="inset warning"><div class="label">務必區分</div><p>代理式研究不等於多代理。只有在系統確實讓模型根據目標自動分解、執行並依回饋調整任務時，才稱為自動代理工作流程；同一聊天模型扮演五種角色，則屬於角色提示或手動工作流。兩者都可用於教學，紀錄時不能混稱。</p></div>
+<h3>工作坊中的控制與限制</h3><p>全部小組第一輪只使用下載的六則材料，不得加入未提供的朝代背景、作者生平或外部語料。如工具自動搜尋其他材料，應記錄「超出來源規約」，不能把它當作符合條件的比較資料。開放網路搜尋留到自由研究任務。若研究流程超時，保留當時已取得的成果，記錄是否完成；勿補記虛構結果。</p>
+<p>本設計允許 A 組較早完成；剩餘時間不重新生成，但可以記下初次反應（不要修改報告）。C 組須在同樣 45 分鐘內安排查核；如自動代理耗時過久，記為逾時，再走替代流程並標記。三組共同接受後測評閱。</p>
+</section>
+<section id="prompts"><div class="kicker">III · Run the workshop</div><h2>可以直接執行的研究提示</h2>
+<p>選擇你的研究流程，複製完整提示（已包含共同材料），貼到自己的 AI 介面。若使用上傳檔案方式，則只貼標示的任務文字並上傳共同材料。不要將提示中的角色名称誤認為系統真的啟動了多個模型。</p>
+<div class="exercise noprint"><h3>Prompt workbench</h3><div class="tabs" id="promptTabs" aria-label="提示類型"></div><div id="promptDesc" class="small"></div><textarea id="promptText" class="prompt" readonly aria-label="完整研究提示"></textarea><div class="actions"><button id="copyPrompt" class="button primary">複製完整提示</button><button id="savePrompt" class="button">下載提示 TXT</button><button id="copyTask" class="button">只複製任務文字</button><span role="status" id="promptStatus" class="small"></span></div></div>
+<div id="promptPrint" class="printonly"></div>
+<h3>使用 ChatGPT Deep Research（示範路徑）</h3><p>若帳號和介面有 Deep Research，依官方說明可指定資料來源、上傳文件、審查研究計畫及閱讀帶引用的報告。<a href="https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt">官方操作說明</a>（介面與權限可能變動）。本練習優先限制來源在提供的文件，若無法確定外部搜尋已停用，改用一般或本地聊天介面執行手動流程。切勿因為研究工具返回來源連結，就省略原文核對。</p>
+<ol><li>開啟新的研究對話，避免先前對話脈絡影響結果。</li><li>選用研究工具並上傳共同材料 TXT，或使用含材料的完整提示。</li><li>檢查研究計畫：問題、材料範圍、交付內容及停止條件是否一致？不額外加入其他來源。</li><li>啟動研究，觀察計畫、工具行動、分析及修訂。保留可見的任務摘要、所用資料與最終輸出，而非要求揭露模型的私有思考內容。</li><li>取得報告後，記錄模型名稱（無法取得時填未知）、工具、啟迄時間、未完成步驟及人工介入。</li></ol>
+<h3>可替代流程：不用代理功能，也能理解代理工作</h3>
+<p>若工具無法自動執行研究，使用 B 的完整提示作為任務規約，再逐次把下列指令貼入同一對話或不同角色會話。每次保留實際輸出，記下是誰將輸出傳遞到下一步。這是手動 orchestration（工作流編排），可檢視中間產物。</p>
+<div class="tablewrap"><table><thead><tr><th>角色／步驟</th><th>可直接貼入的續問</th><th>要保留的物件</th></tr></thead><tbody><tr><td>Planner</td><td>請先依原任務規約提出研究計畫與三個可檢查的候選子問題，不要開始撰寫論文。</td><td>研究計畫</td></tr><tr><td>Evidence Reader</td><td>依共同材料建立逐件證據矩陣：ID、原文、與問題相關的文字線索、可能的反向證據。不要加入外部來源。</td><td>證據表</td></tr><tr><td>Analyst</td><td>依工作定義提出三項可辯護的主張，為各主張提供 warrant 與替代詮釋，並標記資料不足之處。</td><td>主張初稿</td></tr><tr><td>Critic</td><td>對照原始材料找出範圍外推、概念混淆、反例遺漏與引用錯位。不要為了批判而捏造問題。</td><td>批判紀錄</td></tr><tr><td>Synthesizer</td><td>根據前四步輸出修訂一次，整理 300–500 字報告與三項主張；列出仍無法解決的問題。</td><td>最終報告</td></tr></tbody></table></div>
+<p class="caption">教學上的角色分工對應到計畫、證據、分析、批判與統整。只有真的由系統自動調度並執行多步，才標為自動代理；手動流程仍可保留其可觀察的中間產品。另參考 Yao et al.（2023），<a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>。</p>
+</section>
+<section id="audit"><div class="kicker">IV · Verification by design</div><h2>讓另一個人檢查，而不是讓 AI 自說自話</h2>
+<p>C 組：在代理流程得到初稿後，先封存初稿；另一位組員只接收三項主張及其引文定位，不先讀生成模型其他論述，自行對照共同材料。可另外使用新對話協助定位，但最終由人核對，且記錄是否使用同一模型。不要以模型一致性當作證據獨立性的保證。使用 C 的查核提示可加速檢查，其建議不是最終判決。</p>
+<p>三組共同後測：每組提交不含 A/B/C 標記的最終報告供其他組評閱。講師以匿名報告代碼分派交叉評閱（若可行，每份報告由兩組獨立評閱）。評閱者無法事先得知流程，然而文章風格仍可能使其猜到，這不是完全盲測。</p>
+<div class="tablewrap"><table><thead><tr><th>檢視面向</th><th>操作</th><th>可能的紀錄</th></tr></thead><tbody><tr><td>Evaluation</td><td>評估研究問題的回答品質、清晰度及洞見。</td><td>0 不足；1 部分；2 充分；U 未評。</td></tr><tr><td>Verification</td><td>比對引用字句、文本 ID；檢查事實或計數。</td><td>正確／錯誤／部分／不確定。</td></tr><tr><td>Validation</td><td>是否區分客觀獨處、主觀感受與環境？</td><td>0 混淆；1 部分區分；2 充分區分。</td></tr><tr><td>Grounding</td><td>是否能定位支持或反駁的原文？</td><td>0 無；1 不完整；2 充分定位。</td></tr><tr><td>Justification</td><td>證據是否足以支持主張？是否處理替代解釋？</td><td>0 不支持；1 有條件支持；2 充分支持。</td></tr><tr><td>Provenance</td><td>是否清楚交代材料版本、工具及流程？</td><td>0 缺失；1 部分；2 可追溯。</td></tr></tbody></table></div>
+<p>評閱時允許「未知／無法判斷」，不要把缺少查核當成錯誤，也不要當成已通過。不同面向不要簡化成整體平均分數。表單中「查證」為主張引用及定位的查核，與「證成」分開；後者關注證據如何支持結論。若一項主張無須引文，例如純形式推論，另記適用條件，不硬填滿分。共同案例應以原文作為直接或間接依據。</p>
+<div class="inset"><div class="label">診斷範例（教學用候選主張，並非標準答案）</div><p><strong>主張：</strong>P06「空山」說明詩人完全離開人群，因此感到孤寂。</p><p><strong>查證：</strong>「空山」確實出現（P06-L1）。<strong>實據：</strong>同一件材料還有人聲及船隻活動（P06-L5–L6）。<strong>效度：</strong>環境描寫不是主觀情緒測量。<strong>證成：</strong>不能從「空山」直接推出完全遠離人群；且沒有足夠文字支持詩人的孤寂感。<strong>修訂：</strong>該片段描寫山居的環境，同時存在人類活動，不能僅憑「空山」判斷寂寞。</p></div>
+</section>
+<section id="console"><div class="kicker">V · Research record</div><h2>研究紀錄台：把成果帶到明天</h2>
+<p>每組保留自己的工作紀錄。同儕評閱可在後測後填入或由評閱者提供其獨立分數；如有兩位評閱者，請各自保留評閱版 JSON，不要直接平均。此頁不會連線至伺服器、也不自動呼叫 AI。請在關閉頁面前下載檔案；表單不會自動保存。請只用小組代碼，不填姓名、學號、敏感個資或機密資料。</p>
+<div class="exercise" id="record">
+<h3>研究條件</h3>
+<div class="formgrid">
+<div><label for="team">小組代碼（匿名）</label><input id="team" placeholder="例如 G07" maxlength="40"></div><div><label for="arm">研究流程</label><select id="arm"><option value="">選擇 A / B / C</option><option value="A">A 直接生成</option><option value="B">B 代理式研究</option><option value="C">C 代理＋獨立查核</option></select></div>
+<div><label for="mode">實際執行方式</label><select id="mode"><option value="">選擇方式</option><option>一般單次聊天</option><option>自動研究代理</option><option>手動角色工作流</option><option>本地自動代理</option><option>其他／混合</option></select></div><div><label for="model">模型／工具版本（未知請標記）</label><input id="model" placeholder="產品、模型、版本"></div>
+<div><label for="generation">研究流程耗時（分鐘，含查核，不含共同後測）</label><input id="generation" type="number" min="0" step="0.1" placeholder="例如 22"></div><div><label for="human">其中人工主動操作時間（分鐘，估計）</label><input id="human" type="number" min="0" step="0.1" placeholder="例如 12"></div>
+<div><label for="complete">交付狀態</label><select id="complete"><option>未填</option><option>完成</option><option>部分完成</option><option>逾時／中止</option></select></div><div><label for="scope">材料限制</label><select id="scope"><option>未檢查</option><option>符合共同材料規約</option><option>加入外部材料／偏離規約</option><option>無法確定</option><option>自由研究（不納入共同案例比較）</option></select></div>
+</div>
+<label for="deviation">模型與流程溯源、可見階段、人工介入、偏離、實際任務／語料（自由研究另填）</label><textarea id="deviation" placeholder="例如：材料 v0.1，完整 B 提示；模型不提供確切版本；研究計畫人工修改一次……"></textarea>
+<label for="initialReport">初次完整研究報告（C 必須在查核前封存；A、B 也保留原始輸出，未完成填其部分內容）</label><textarea id="initialReport" class="report" placeholder="貼上初次報告。不要先修飾或補寫。"></textarea>
+<label for="finalReport">流程完成時的報告（A、B 若與初稿相同可留空；C 填修訂後成果）</label><textarea id="finalReport" class="report" placeholder="貼上第一次交付的最終報告。共同後測後不要改寫此欄。"></textarea>
+<div class="actions"><button id="sealInitial" class="button">下載初稿快照</button><span id="sealStatus" class="small" role="status"></span></div>
+<p class="caption">下載初稿快照是便於保留當下版本，不是加密簽章，不能證明內容此後未被改動。</p>
+</div>
+<div class="exercise"><h3>三項知識主張及後測診斷</h3><p class="small">記錄實際主張；若沒有三項則留空，不替 AI 虛構。C 組保留初稿主張與修訂，撤回者請使用處置選單；A、B 未修訂請保留初稿即可。若修訂的是全新主張，清楚註明。查證、效度、實據與證成的選單是<strong>共同後測</strong>判斷；C 組的流程內查核另記於各主張備註。每份評閱請填評閱代碼。</p><div id="claimCards"></div><div class="formgrid"><div><label for="reviewer">共同後測評閱代碼</label><input id="reviewer" placeholder="如 R03（如果未評則留空）"></div><div><label for="eval">Evaluation：整體研究品質</label><select id="eval"><option value="">U 未評</option><option value="0">0 不足</option><option value="1">1 部分</option><option value="2">2 充分</option></select></div><div><label for="prov">Provenance：整體流程溯源</label><select id="prov"><option value="">U 未評</option><option value="0">0 缺失</option><option value="1">1 部分</option><option value="2">2 可追溯</option></select></div></div>
+<label for="reflection">研究者反思：一個值得保留的洞見、一個 AI 的盲點、一個最需要人類學術判斷的環節</label><textarea id="reflection" placeholder="說明是哪一項主張、哪一件證據或哪一步驟。"></textarea>
+<div class="inset result" id="summary" aria-live="polite"></div>
+<div class="actions"><button class="button primary" id="exportJSON">匯出完整研究 JSON</button><button class="button" id="exportCSV">匯出主張 CSV</button><button class="button" id="exportBlind">匯出匿名評閱稿</button><label class="filebutton" for="importJSON">載入先前研究 JSON</label><input id="importJSON" type="file" accept=".json,application/json" class="visually-hidden"></div><p id="recordStatus" class="small" role="status"></p>
+<p class="caption">完整 JSON 保留報告、主張、研究條件及後測；CSV 每列一個主張，可合併後分析；匿名評閱稿只含最終報告與最終主張，不含流程、模型或初稿。請人工檢查報告本身是否仍透露流程，並依教師指定方式繳交。本頁不會自動寄出或蒐集任何紀錄。</p></div>
+</section>
+<section id="extension"><div class="kicker">VI · Transfer to your own research</div><h2>把「一鍵研究」移到自己的學科</h2>
+<p>完成共同案例後，各組可選擇一個自己真正關心的問題，進行第二輪開放式研究。這一輪不用與 A/B/C 資料混合分析；它的目的是觀察不同學科的資料與知識規則，並讓研究代理的外部工具能力真正發揮。</p>
+<div class="tablewrap"><table><thead><tr><th>領域</th><th>小型研究題目</th><th>優先檢核</th></tr></thead><tbody><tr><td>歷史／文學</td><td>某個概念在兩種文本傳統中有何不同？</td><td>版本、語境、節錄與詮釋。</td></tr><tr><td>社會／政治</td><td>兩份公開政策文件如何界定同一社會問題？</td><td>來源、操作化、比較範圍。</td></tr><tr><td>哲學</td><td>兩位思想家對某概念的論證是否處理相近問題？</td><td>原始論證、譯名、時代脈絡、反例。</td></tr><tr><td>教育</td><td>三份公開研究報告中的 AI 教學成效，測量的是同一種成果嗎？</td><td>測量效度、樣本、替代解釋。</td></tr><tr><td>藝術史／文化</td><td>兩張公開館藏影像的圖式有何可描述的相似與差異？</td><td>館藏版本、作品背景、相似性與歷史影響須分開。</td></tr></tbody></table></div>
+<div class="exercise noprint"><h3>自由研究提示產生器</h3><label for="ownQuestion">研究問題（明確範圍）</label><textarea id="ownQuestion" placeholder="想比較什麼、在哪個時段、哪個資料集？"></textarea><label for="ownSources">允許的來源或可用資料（須已獲授權）</label><textarea id="ownSources" placeholder="資料檔、官方網站、指定原典、開放資料庫等"></textarea><label for="ownMethod">學科限制／操作化</label><textarea id="ownMethod" placeholder="何謂研究構念？什麼推論不允許？"></textarea><label for="ownBudget">研究終止條件</label><input id="ownBudget" value="20 分鐘內；最多 6 項公開來源；3 項可查證的主張"><div class="actions"><button id="copyOwn" class="button primary">複製自由研究提示</button><button id="saveOwn" class="button">下載自由研究提示</button><span id="ownStatus" class="small" role="status"></span></div></div>
+<h3>CHAI 版本：從雲端體驗走向本地自主</h3><p>本地研究流程的教育重點不只是替換模型。建議在 1/19 工作坊部署能夠取得研究資料、模型識別、工具執行與工作流事件紀錄的受控環境，再比較功能與限制。</p>
+<figure><div class="local-flow"><div class="step"><b>授權材料</b><small>本地檔案／語料庫<br>資料權限與版本</small></div><div class="step"><b>研究編排</b><small>本地模型／工具接口<br>任務與停止條件</small></div><div class="step"><b>獨立驗證</b><small>原始資料、重算程式<br>專家與反例</small></div><div class="step"><b>研究輸出</b><small>報告、主張紀錄<br>可稽核的歷程</small></div></div><figcaption class="caption">建議架構，並非已部署完成的系統或代理服務。安全性取決於實際連線、存取控制、日誌及模型／工具部署方式。</figcaption></figure>
+<p>若 CHAI 有本地聊天或 agentic UI，便可沿用上述工作流。若僅有推論服務，先以手動多步提示展示，再在後續技術模組建立自動協調程式。對敏感材料，先確認授權及資料範圍，限制工具的網路與寫入權限；即使模型運行於本地，外部搜尋或遠端工具也可能將資料送出。</p>
+</section>
+<section id="facilitator"><div class="kicker">Teaching notes</div><h2>講師使用指南</h2>
+<div class="tablewrap"><table><thead><tr><th>相對時間</th><th>活動</th><th>產出</th></tr></thead><tbody>
+<tr><td>00:00–00:15</td><td>說明任務、分組、共同材料精讀、分配 A/B/C</td><td>個人初步詮釋、組別</td></tr>
+<tr><td>00:15–00:30</td><td>講師示範如何啟動代理研究與檢視來源限制（另開示範對話，不播放共同案例答案）</td><td>工具就緒</td></tr>
+<tr><td>00:30–01:15</td><td>各組依流程執行，共 45 分鐘（含 C 查核）</td><td>原始報告、三項主張、時間</td></tr>
+<tr><td>01:15–01:25</td><td>休息及封存匿名稿</td><td>評閱稿</td></tr>
+<tr><td>01:25–01:55</td><td>交叉同儕查核與評閱</td><td>獨立評閱紀錄</td></tr>
+<tr><td>01:55–02:20</td><td>全班對照 A/B/C 及失敗案例</td><td>生成品質、查核負擔、分歧</td></tr>
+<tr><td>02:20–02:45</td><td>自由研究（允許指定外部來源）</td><td>領域研究計畫或初稿</td></tr>
+<tr><td>02:45–03:00</td><td>匯出結果，提出明日上午想了解的模型問題</td><td>JSON／CSV、反思</td></tr></tbody></table></div>
+<h3>隔天課程如何使用這些資料</h3><p>教師可先整理各流程的完成率、研究時間、人工時間、三項主張的原文定位與查證狀態、效度判斷、證成強弱，以及 C 組查核前後主張如何改變。不要把空白項目當作 0 分。若評閱人不同，先檢視分歧；樣本很小時以描述統計及具體案例為主。個人自由研究不得混入共同案例。</p>
+<div class="inset"><div class="label">由結果銜接 AI 原理</div><p>哪幾個字被模型特別凸顯？這可以引入 tokenization 與表徵。為何模型把「空山」與寂寞聯想在一起？可以引入分布語意及訓練語料。不同提示如何改變結論？引入上下文、注意力及條件生成。模型如何引用工具結果？引入檢索增強及工具呼叫。為何多代理彼此同意，不代表它們做了不同的推理？引入模型共享偏差、可解釋性及獨立查核。</p></div>
+<h3>建議的現場討論</h3><ol><li>哪一份報告最具說服力？其說服力是否來自證據與論證，或主要來自專業表達？</li><li>如果同一份論文有兩個同樣合理的詮釋，應如何評測 AI？</li><li>若查核讓成果變得較保守，這是創造力的損失，還是知識可信度的增加？</li><li>哪些研究工作值得交給 AI？哪些判斷無法只以工具表現及效率取代？</li></ol>
+<p class="caption">共同材料來源見各材料卡。工具操作以官方 <a href="https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt">Deep Research 說明</a>為準；本教案不依賴特定產品授權。相關方法論：<a href="https://aclanthology.org/2023.emnlp-main.398/">Gao et al. (2023), Enabling Large Language Models to Generate Text with Citations</a>；<a href="https://doi.org/10.1017/chr.2026.10039">Piper (2026), A theory-first approach toward using generative AI for humanities research</a>；<a href="https://www.w3.org/TR/prov-dm/">W3C PROV-DM (2013)</a>。</p>
+</section>
+<aside class="handoff"><b>帶到明天的研究成果</b><p>請先在研究紀錄區下載「完整研究 JSON」，下一單元可以直接匯入。主張 CSV、匿名評閱稿及初稿快照另作留存。</p><a class="button" href="AI_Researcher_Anatomy_Module1.html#debrief">前往第二日上午的紀錄檢視台</a></aside><nav class="chapter-nav" aria-label="相鄰單元"><a href="AI_Knowledge_Production_Module1.html"><small>上一單元 · 第一日 · 上午</small><strong>當知識可以被生成</strong></a><a href="AI_Researcher_Anatomy_Module1.html"><small>下一單元 · 第二日 · 上午</small><strong>解剖一個 AI 研究者</strong></a></nav><footer class="footer">CHAI · Human–AI Co-Intelligence Lab 教學教材 · 共同語料 v0.1 · 本頁可離線閱讀及匯出，不含 API 呼叫。<br>外部文獻連結需要網路；研究代理功能需另行使用可用的 AI 服務。</footer>
+</main></div>
+<script src="assets/module-2.js"></script><script src="assets/site.js"></script></body></html>

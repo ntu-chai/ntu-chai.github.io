@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>解剖一個 AI 研究者｜第二日上午</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/module-3.css"><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip-link" href="#main-content">跳至主要內容</a><header class="site-header"><div class="topline"><a class="brand" href="index.html"><span class="brand-mark">CHAI</span><span class="brand-copy">AI 與人文社會知識生產<small>Humanities AI Co-Intelligence</small></span></a><span class="edition">開放教材 · 2026</span></div><nav class="course-nav" aria-label="課程導覽"><a href="index.html">課程首頁</a><a href="AI_Knowledge_Production_Module1.html"><span class="nav-num">01</span>知識與方法論</a><a href="AI_Agentic_Research_Workshop.html"><span class="nav-num">02</span>代理式研究</a><a href="AI_Researcher_Anatomy_Module1.html" aria-current="page"><span class="nav-num">03</span>模型如何運作</a><a href="AI_Mechanistic_Interpretability_Module1.html"><span class="nav-num">04</span>解釋與評量</a><a href="Instructor_Guide.html">講師手冊</a></nav></header>
+<div class="layout"><nav class="nav" aria-label="章節目錄"><p>本單元目錄</p><a href="#debrief">從昨天的研究成果開始</a><a href="#layers">一、研究代理的五個層次</a><a href="#tokens">二、文字如何成為符元</a><a href="#embeddings">三、意義的向量表徵</a><a href="#attention">四、上下文與 Transformer</a><a href="#generation">五、生成、機率與真確性</a><a href="#training">六、模型如何學習與推理</a><a href="#rag">七、檢索、工具與代理</a><a href="#integration">八、從機制走向知識檢驗</a><a href="#teaching">教學流程</a><a href="#refs">延伸閱讀</a><button class="button" onclick="window.print()">列印／另存 PDF</button></nav>
+<main id="main-content"><div class="module-path"><a href="index.html">課程首頁</a><span aria-hidden="true">/</span><span>第二日 · 上午 · 單元 3</span></div>
+<div class="hero"><div class="eyebrow">AI and Knowledge Production in the Humanities and Social Sciences</div><h1>解剖一個<br>AI 研究者</h1><p class="subtitle">從語言表徵、條件生成到代理式知識生產</p><p class="en">Anatomy of an AI Researcher: From Language Representation to Agentic Knowledge Production</p><p class="lede">昨天，我們將研究問題交給 AI，得到了一份研究成果。今天不妨倒過來追問：它如何將文字變成數字、如何在上下文中組織意義、如何產生一個看似有道理的主張，又如何取得外部證據？</p><p class="meta">接續第一日下午〈一鍵研究〉 · 人文社會研究者 · 建議 180 分鐘<br>開放教材 · 原稿 2026-12-22 · 互動計算皆為可檢查的教學簡化模型，非真實 LLM 內部讀值。</p></div>
+<section id="debrief"><div class="kicker">Opening · From yesterday's research</div><h2>昨天的報告，是今天的研究材料</h2>
+<p>昨天 A 組直接生成研究報告，B 組安排代理研究流程，C 組加入獨立查核。我們現在先不急著把結果排序，而要觀察它們在哪些環節表現不同，以及哪些差異還無法歸因。</p>
+<div class="inset"><div class="label">觀察不等於解釋</div><p><strong>「AI 把空山解釋成寂寞」</strong>只是輸出的觀察。可能原因包括訓練材料中的共現關係、提示裡的研究框架、文段選取或模型生成策略。只有設計比較及介入，才可能逐步排除替代解釋。這也將是下午可解釋性研究的起點。</p></div>
+<div class="exercise"><h3>昨日研究結果檢視台</h3><p class="small">可同時匯入第一天下午輸出的完整研究 JSON；只在本頁瀏覽器記憶體處理，不上傳、不保存。若尚無實際成果，可載入三份明確標記為虛構的示範紀錄。表格顯示每份紀錄，不將同組的不同評閱版當成不同組，也不計算因果效應。</p>
+<div class="actions noprint"><label class="filebutton" for="researchFiles">匯入研究 JSON（可複選）</label><input id="researchFiles" class="visually-hidden" type="file" multiple accept=".json,application/json"><button class="button" id="demoRecords">載入虛構示範</button><button class="button" id="clearRecords">清空</button></div><p id="importStatus" class="small" role="status">尚未載入任何紀錄。</p>
+<div class="tablewrap"><table><thead><tr><th>小組／流程</th><th>時間（分）</th><th>候選主張</th><th>查證：正確／有狀態</th><th>品質／溯源</th></tr></thead><tbody id="resultsTable"><tr><td colspan="5">等待載入資料。</td></tr></tbody></table></div>
+<p class="caption">候選主張排除明示撤回者；「有狀態」包含部分、錯誤及不確定。品質及溯源是 0–2 的單獨評閱等級，未填標為 U。共同語料以外及超出材料規約的紀錄不得直接納入共同比較。</p>
+<label for="recordChoice" class="control-label">選擇研究紀錄，檢視主張如何改變</label><select id="recordChoice"><option value="">尚無資料</option></select><div id="recordDetails" class="result" aria-live="polite">從一項具體主張出發，辨認它在哪一步可能出現問題。</div>
+</div>
+<h3>先問四個問題</h3><ol><li>最具說服力的報告是否真的有最好的證據？</li><li>同一個詞為何在不同提示下得到不同解讀？</li><li>代理流程產生的較長論證，是否增加了可檢驗的資訊？</li><li>AI 的獨立性、正確性及原創性，要如何分開判斷？</li></ol>
+</section>
+<section id="layers"><div class="kicker">I · Levels of a research system</div><h2>一、研究代理並不是一個單一模型</h2>
+<p>我們平常看到的是一個聊天視窗，但它背後可能包含不同層次。理解這些層次有助於我們定位問題：哪些是模型本身的限制？哪些來自資料與工具？哪些只是工作流程安排不當？</p>
+<figure><div class="systems"><div class="sysrow"><b>研究問題與治理</b><span>研究者界定任務、材料範圍、權限、評量及停止條件</span></div><div class="sysrow"><b>代理編排</b><span>計畫、狀態管理、任務調度、工具呼叫、查核與迭代</span></div><div class="sysrow"><b>上下文及外部資料</b><span>提示、對話歷史、檢索結果、工具回傳、文件</span></div><div class="sysrow"><b>語言模型</b><span>符元化、向量表徵、Transformer、下一符元分布</span></div><div class="sysrow"><b>訓練及運算</b><span>訓練材料、參數、學習目標、硬體及推論預算</span></div></div><figcaption class="caption">工程上的功能分層示意。實際產品可能把部分功能合併；代理系統不是完整形式的知識論模型。</figcaption></figure>
+<p>語言是連結這些層次的主要媒介：資料會被序列化成文字或多模態表示，模型產出符元，某些輸出再被解讀為對工具的結構化請求。這是一種新的語言計算環境，而不是一個只會問答的辭典。</p>
+</section>
+<section id="tokens"><div class="kicker">II · Tokenization</div><h2>二、語言模型看見的「文字」是什麼？</h2>
+<p>以「明月來相照」為例，人類語言學家可以談字、語素、詞與語法結構。但模型的直接輸入通常是 token ID 的序列。Token（符元）是模型編碼的計算單位，不必等於語言學上的最小單位或概念。</p>
+<p>現代模型可使用不同的 tokenizer。BPE（byte-pair encoding）類方法的核心直覺，是反覆合併常一起出現的相鄰單位，以有限詞彙表表示未見過的詞。<cite><a href="#r1">[1]</a></cite> 不同模型如何處理「寂寞」、罕見漢字、拼音、注音、藏文或臺灣語言，可能有很大差異。較多符元可能增加上下文占用與部分推論成本，但不能單憑符元數判定理解品質。</p>
+<div class="exercise"><h3>互動一 · 訓練一個極小的 BPE</h3><p class="small">這個程式真的在一小組自訂字串上進行相鄰 Unicode code point 合併，並把學到的規則套用到輸入。它不是任何商用模型的 tokenizer，也不處理真實系統的 byte 編碼、正規化、特殊 token 或 grapheme segmentation。</p>
+<label for="tokenInput" class="control-label">輸入文字（最多 200 個 code point）</label><input id="tokenInput" value="獨處不一定是寂寞。loneliness is not solitude." maxlength="300"><div class="actions noprint"><button class="button tokenExample" data-text="獨坐幽篁裏，明月來相照。">古典漢語</button><button class="button tokenExample" data-text="loneliness is not solitude">英文</button><button class="button tokenExample" data-text="臺灣手語與人文AI">臺灣語言研究</button></div>
+<div class="control"><label for="merges">使用合併規則數</label><output id="mergeValue">12</output><input id="merges" type="range" min="0" max="22" value="12"></div>
+<div class="stats"><div class="stat">初始 code points<strong id="charCount">—</strong></div><div class="stat">合併後符元<strong id="tokenCount">—</strong></div><div class="stat">使用規則<strong id="ruleCount">—</strong></div></div>
+<div id="tokenOut" class="tokenline" aria-live="polite"></div><div class="caption" id="mergeRules"></div>
+<details><summary>查看玩具訓練語料</summary><p class="small" id="toyCorpus"></p></details>
+</div>
+<p>即使某個詞被切成數個 token，之後的神經網路仍可能透過多層運算重組相關線索；反過來，一個完整 token 也未必代表模型已掌握語意。這是為什麼 tokenization 研究與語言公平性、低資源語言及歷史文本有關：分割方式影響資源使用，最終影響仍要實證。</p>
+</section>
+<section id="embeddings"><div class="kicker">III · Meaning as representation</div><h2>三、從符元 ID 到語意空間</h2>
+<p>符元 ID 本身只是索引，例如 1024 不會因數值靠近 1025 就有相近意思。模型由可學習的 embedding table 查得初始向量，再經過多層運算形成依賴上下文的 hidden states（隱藏狀態）。不同語境中的同一字詞或 token，可以取得不同的上下文表徵。<cite><a href="#r2">[2]</a></cite></p>
+<p>這是分布語意（distributional semantics）與深度學習相遇的地方。語言使用中的近似、差異與關聯，可能在高維表徵中具有幾何結構。常用的量是 cosine similarity，衡量兩個非零向量方向相似程度：</p>
+<div class="formula"><math display="block"><mrow><mi>cos</mi><mo>(</mo><mi mathvariant="bold">u</mi><mo>,</mo><mi mathvariant="bold">v</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="bold">u</mi><mo>·</mo><mi mathvariant="bold">v</mi></mrow><mrow><mo>‖</mo><mi mathvariant="bold">u</mi><mo>‖</mo><mo>‖</mo><mi mathvariant="bold">v</mi><mo>‖</mo></mrow></mfrac></mrow></math></div>
+<div class="exercise"><h3>互動二 · 同一個「獨」，不同的語境</h3><p class="small">人工設定的二維概念示意，座標是教學假設，不是從模型、語料或心理實驗抽取的語意證據；各詩句之詮釋仍有爭議。實際模型多為高維，座標軸通常不具有如此透明的名稱。</p>
+<div class="tabs" id="embeddingTabs"></div><div id="embeddingContext" class="contextbox"></div>
+<div class="embedding-layout"><div><div class="plot-top">痛苦線索（示意） ↑</div><div id="embeddingPlot" class="plot" role="img" aria-label="人為設定的二維概念座標圖"></div><div class="plot-bottom">獨處線索（示意） →</div></div><div id="similarities" class="metric-list" aria-live="polite"></div></div>
+<p class="caption">這裡實際以二維座標計算 cosine，故方向接近的向量會有較高分。近似不等於同義，更不等於事實關係、因果關係或論證支持。</p></div>
+<p>語意相似度在數位人文中適合用於候選文本發現、跨時代詞義比較及分類，但它需要獨立的效度檢驗。例如用現代華語模型處理中古漢語，須確認語料代表性、語境、朝代標記及比較方式，不能把向量距離直接當作文化差異的度量。</p>
+</section>
+<section id="attention"><div class="kicker">IV · Context and attention</div><h2>四、Transformer 如何使用上下文？</h2>
+<p>在「空山新雨後」中，模型同時處理「空」「山」「新」「雨」等符元及其位置。Transformer 的 attention（注意力）讓一個位置的表示可以依其內容與其他可見位置的表示交互作用；這種交互作用在多層、多頭的網路內反覆發生。<cite><a href="#r3">[3]</a></cite></p>
+<div class="tablewrap"><table><thead><tr><th>向量</th><th>計算角色</th><th>容易誤解之處</th></tr></thead><tbody><tr><td>Q · Query</td><td>目前位置映射出的查詢向量。</td><td>不是人類所寫問題本身。</td></tr><tr><td>K · Key</td><td>可見位置映射出的索引特徵，用來計算相容性。</td><td>不是字典中固定詞義。</td></tr><tr><td>V · Value</td><td>可見位置映射出的內容向量，依權重加總。</td><td>不是原始字詞或證據的真實值。</td></tr></tbody></table></div>
+<p>在一個 attention head 中，查詢向量 <em>q</em> 與各 key <em>k</em> 做內積，除以維度平方根以控制數值尺度，經 softmax 轉成總和為 1 的權重，再對 value 做加權和。標準表示為：</p>
+<div class="formula"><math display="block"><mrow><mi>Attention</mi><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo><mo>=</mo><mi>softmax</mi><mo>(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>)</mo><mi>V</mi></mrow></math></div>
+<div class="exercise"><h3>互動三 · 一個注意力頭的實際計算</h3><p class="small">三個候選位置均位於玩具序列的最後查詢位置之前；以下 Q、K、V 皆為人工設定的二維向量。滑動 q 的兩個分量，觀察實際內積、softmax 與加權和。軸上的名稱只是教學提示，不是 q 的真實語意維度。</p>
+<div class="control"><label for="q1">q₁：獨處線索（示意）</label><output id="q1Value">2.0</output><input type="range" id="q1" min="-2" max="3" step=".1" value="2"></div><div class="control"><label for="q2">q₂：情緒線索（示意）</label><output id="q2Value">0.5</output><input type="range" id="q2" min="-2" max="3" step=".1" value=".5"></div>
+<div class="tablewrap"><table><thead><tr><th>位置</th><th>Key</th><th>Value</th><th>q·k/√2</th><th>Attention weight</th></tr></thead><tbody id="attentionRows"></tbody></table></div>
+<div class="result" id="attOutput"></div><p class="caption">實際計算使用完整浮點數，表格數值四捨五入。此處只有一個查詢、一個頭，沒有其他 Transformer 層。</p></div>
+<p>實際的 Transformer 還有位置資訊、多頭注意力、前饋網路（feed-forward network / MLP）、殘差連接和正規化等結構。在典型自回歸 decoder-only 模型中，位置只能使用其之前與當前可見的符元，因此不能偷看尚未生成的文字。現代架構也有許多變體。</p>
+<div class="inset warning"><div class="label">注意力不是知識證成</div><p>某文字取得較高 attention weight，不等於該文字是答案的唯一原因，也不等於它證成了答案。注意力權重的解釋力取決於架構及想檢驗的問題，不能直接視為完整的因果說明。<cite><a href="#r4">[4]</a></cite> 下午的可解釋性研究要進一步檢視內部特徵與介入的效果。</p></div>
+</section>
+<section id="generation"><div class="kicker">V · Autoregressive generation</div><h2>五、AI 為什麼能寫出一篇像樣的研究報告？</h2>
+<p>典型生成式自回歸語言模型在每一時間步，依已知上下文計算下一個符元的機率分布；選出一個符元，把它加到上下文，再計算下一個。若一段文字是 t₁ 到 tₙ，它的聯合機率可分解為：</p>
+<div class="formula"><math display="block"><mrow><mi>P</mi><mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo>)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>P</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>t</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></math></div>
+<p>這不是說模型只記憶了相鄰兩詞：上下文表徵包含多層運算與長距離依賴。訓練可能使模型學到語法、文體、概念關聯與可遷移的問題解決能力。GPT-3 的 few-shot learning 是一個早期展示。<cite><a href="#r5">[5]</a></cite> 然而「像一篇論文」和「具備可信證據的論文」並不是相同的目標。</p>
+<div class="exercise"><h3>互動四 · 條件分布與取樣溫度</h3><p class="small">人工給定不同提示下的 logits（未正規化分數），再實際用 softmax 計算四個假想候選符元的分布。不是即時 LLM 結果；四個候選的機率只在這個玩具詞彙表中正規化。</p>
+<div class="tabs" id="promptContextTabs"></div><div id="promptContext" class="contextbox"></div>
+<div class="control"><label for="temp">Temperature（溫度）</label><output id="tempValue">1.0</output><input id="temp" type="range" min=".2" max="3" step=".1" value="1"></div>
+<div id="probabilities" class="metric-list"></div><div class="actions noprint"><button class="button primary" id="sampleToken">取樣一次</button><button class="button" id="greedyToken">選最高機率</button></div><div class="result" id="sampleResult" aria-live="polite">選擇一個提示及取樣方式。</div>
+<p class="caption">T 較小通常使分布更集中，T 較大使分布更平均（若 logits 相同則不改變）。真實系統還可加入 top-k、top-p、其他受控策略。固定條件不代表所有推論硬體與產品都保證逐字重現。</p></div>
+<h3>一個重要的機率區別</h3>
+<div class="two"><div class="inset"><div class="label">語言模型的條件機率</div><p><strong>P(下一符元 | 上下文)</strong></p><p>在目前模型、提示與解碼條件下，接續某符元的傾向。</p></div><div class="inset"><div class="label">研究主張的可信度</div><p><strong>P(主張成立 | 證據、假設)</strong></p><p>若任務適合機率化，需要另有測量、證據及校準；人文詮釋也未必應硬套數值。</p></div></div>
+<p>第一個量不能直接當作第二個量。模型產出「根據研究顯示」這段語言的機率高，與有沒有一份研究支持該主張是兩件事情。部分研究探索 LLM 自我評估與機率校準，但新任務的可靠程度仍需檢驗。<cite><a href="#r6">[6]</a></cite></p>
+</section>
+<section id="training"><div class="kicker">VI · Training and reasoning</div><h2>六、學習、對齊、與推論的差別</h2>
+<p>模型參數是大量學到的數值；架構決定運算如何連接，訓練決定如何調整這些值。若以自回歸預訓練為例，模型在文本的前文預測目標符元，使用負對數似然／交叉熵作為損失函數的一部分。錯得越有把握，損失通常越大。透過梯度與最佳化方法調整參數。</p>
+<div class="formula"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>log</mi><msub><mi>P</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>t</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></math></div>
+<div class="exercise"><h3>互動五 · 一步學習如何改變預測？</h3><p class="small">玩具分類器直接把四個 logits 當作參數，指定一個訓練目標並執行梯度下降（p−y）。真實 LLM 會計算跨整個網路的梯度，更新權重而不只是這四個數字。本示例不會改變上一個生成實驗、任何實際模型或系統。</p>
+<label for="targetLabel" class="control-label">訓練資料指定的下一符元</label><select id="targetLabel"><option value="0">寂</option><option value="1">清</option><option value="2">未</option><option value="3">荒</option></select>
+<div class="control"><label for="lr">Learning rate（學習率 η）</label><output id="lrValue">0.5</output><input id="lr" type="range" min=".1" max="1.5" step=".1" value=".5"></div>
+<div id="learningProbs" class="metric-list"></div>
+<div class="row-line"><span>更新步數：<strong id="trainSteps">0</strong></span><span>交叉熵損失：<strong id="loss">—</strong></span></div>
+<div class="actions noprint"><button class="button primary" id="trainStep">執行一次參數更新</button><button class="button" id="resetTraining">重設</button></div>
+<p class="caption">這個實驗提醒我們：學習目標與資料標記會塑造模型行為。若把一個錯誤分類當成訓練目標，模型仍可有效降低該任務的損失；低損失不表示知識真確。</p></div>
+<div class="tablewrap"><table><thead><tr><th>階段</th><th>典型作法</th><th>研究者應關注</th></tr></thead><tbody><tr><td>Pretraining 預訓練</td><td>在大型語料上學習語言及其他模態訊號。</td><td>資料涵蓋、訓練目標、語言文化分布。</td></tr><tr><td>SFT 監督式微調</td><td>以指令及示範答案調整模型行為。</td><td>示範品質、研究領域適切性、評測資料污染。</td></tr><tr><td>Preference / RL 對齊</td><td>以偏好資料、獎勵模型或可驗證結果進行最佳化；RLHF、DPO 是不同方法。</td><td>被獎勵的是否只是流暢、順從或特定評分？<cite><a href="#r7">[7]</a> <a href="#r8">[8]</a></cite></td></tr><tr><td>Inference 推論</td><td>在通常固定的權重下，依提示、外部資料及解碼方式產生輸出。</td><td>提示改變的是計算條件，不通常是模型參數。</td></tr></tbody></table></div>
+<h3>推理模型與推論時計算（inference-time compute）</h3>
+<p>模型可以生成中間步驟、比較候選解答、利用驗證器搜尋，或把問題分成子任務，讓推論時間的計算量增加。Chain-of-thought prompting 在一些推理任務中有實證改善；如何配置額外計算又取決於題目難度與搜尋／驗證方式。<cite><a href="#r9">[9]</a> <a href="#r10">[10]</a></cite></p>
+<p>不過推論時計算不等同重新訓練；長的推理文字也不代表實際系統內部的因果機制被完整展示。某些產品還使用不向使用者展示的推論計算，具體實作可能不公開。研究者應觀察可取得的任務步驟、輸出、工具證據，以及反例介入前後的變化，而不是要求模型揭露私有推理。Turpin 等（2023）展示了模型的文字解釋可能遺漏影響答案的因素。<cite><a href="#r11">[11]</a></cite></p>
+<div class="inset"><div class="label">昨日報告的回看</div><p>如果 B 組的代理寫出更多完整論證，這可能來自提示的結構、額外推論、工具所提供的資料或較長時間。但這些因素不同，須以控制實驗分離，不能直接稱為模型變聰明了。</p></div>
+</section>
+<section id="rag"><div class="kicker">VII · Grounding, tools and agency</div><h2>七、模型如何取得原本沒有的證據？</h2>
+<p>預訓練參數可能含有對世界的某些統計知識，但不應被當成一個具有清楚書目、版本與可回溯原文的資料庫。RAG（retrieval-augmented generation）是一類以外部資料檢索補充生成上下文的方法。典型流程從問題、查詢、檢索、排序到生成。<cite><a href="#r12">[12]</a></cite> 若系統透過工具呼叫取得文件，這些文件仍要經過來源、相關性與支持度檢查。</p>
+<figure><div class="steps"><div class="step"><b>查詢</b><small>Query 建立與改寫</small></div><div class="step"><b>檢索</b><small>稀疏／向量搜尋、排序</small></div><div class="step"><b>提供上下文</b><small>依資料定位組織片段</small></div><div class="step"><b>生成</b><small>候選回答及引用</small></div></div><figcaption class="caption">檢索到的內容是模型新的上下文，而非自動轉換成已驗證知識。引用品質本身仍可獨立評測。<cite><a href="#r13">[13]</a></cite></figcaption></figure>
+<div class="exercise"><h3>互動六 · 檢索片段如何改變研究證據？</h3><p class="small">取自昨日教材的小型材料與簡化片段。以下真正計算以空白分隔的查詢詞在片段中是否出現，每個不同查詢詞命中一次得 1 分；同分依 ID 排序。不使用向量或真實 RAG 模型，不生成新文字。</p>
+<label for="ragQuery" class="control-label">關鍵詞（以空白分隔）</label><input id="ragQuery" value="空山"><div class="control"><label for="topk">最多取回的命中片段數 k</label><output id="topkValue">1</output><input id="topk" type="range" min="1" max="4" value="1"></div><label class="checkline"><input id="expandDoc" type="checkbox">展開命中文件的其他已提供片段（即使沒有命中關鍵詞）</label>
+<div id="retrieved" class="retrieved" aria-live="polite"></div><div id="ragDiagnostic" class="result"></div>
+<p class="caption">想檢查「空山是否指完全無人」，先保留預設，再勾選展開同文件片段。P06 是非連續節錄，仍然不是完整原詩；真正研究需要返回原始文本。</p></div>
+<h3>從 RAG 到代理：何謂迭代？</h3>
+<p>代理系統有目標與狀態，可以在獲得工具結果後改寫下一步行動。早期 ReAct 即以推理與行動交錯為研究對象。<cite><a href="#r14">[14]</a></cite> 例如找到一段古籍後，系統發現其內容不足，便可能轉向同版本其他片段、執行一個檢索、對照另一個資料來源，再修訂主張。這裡「思考」是一種系統行為的描述，不是關於模型意識的結論。</p>
+<div class="exercise"><h3>互動七 · 一個簡化代理的事件紀錄</h3><p class="small">這是預設事件的有限狀態示範，並未使用 LLM、網路或實際代理。兩個分支使用相同初始資料；查核分支會多取回同文件的已提供材料。</p><div class="actions noprint"><button id="agentNext" class="button primary">執行下一步</button><button id="agentReset" class="button">從頭開始</button><label class="checkline"><input id="agentVerify" type="checkbox" checked>加入證據查核</label></div><div class="agenttrack" id="agentTrack"></div><div id="agentLog" class="eventlog" aria-live="polite"></div></div>
+<p>一個可供研究使用的代理系統除了模型與檢索，也必須管理工具權限、資料流、重試、預算、失敗處理及紀錄。對人文社會研究者來說，能否以原始材料重新檢驗主張、是否擅自引入未允許的來源、是否保留不確定性，比「有幾個代理」更重要。</p>
+<h3>CHAI 本地算力工作坊：從原理到資源</h3>
+<p>本地推論部署要同時考慮模型權重、上下文記憶體和執行框架。以假想的 70 億參數稠密模型為例，若每個參數使用 16 bit（2 bytes），純權重理想下限約 14 GB；若使用 4 bit，純權重約 3.5 GB（十進位 GB）。這只是按位數計算的估值，並不是實際可部署的記憶體需求：量化尺度、非量化權重、執行時緩衝、注意力 KV cache 等均需額外空間。</p>
+<p>KV cache 是把已處理位置的 key/value 計算結果保存以供自回歸生成重用；長上下文及並行請求都可能提高記憶體需求。<a href="https://huggingface.co/docs/transformers/kv_cache">Hugging Face 的 cache strategies 說明</a>。研究者選擇模型、量化、RAG 與代理流程時，應衡量研究任務品質、資料安全、延遲及吞吐量，而非只看參數量。用 RAG 接入新文獻與微調模型參數是不同的方法：前者需要把來源帶進上下文，後者改變參數，選擇應由具體研究目標決定。</p>
+</section>
+<section id="integration"><div class="kicker">VIII · Mechanism and epistemic responsibility</div><h2>八、機制能解釋什麼，不能解釋什麼？</h2>
+<p>從符元到代理的每一層皆可影響研究成果。但不能反過來認為，只要知道某個模型採用 Transformer，就可以解釋它每次如何判斷。模型表徵及輸出是觀察，機制歸因需要介入與對照；學術主張的成立則需要外部證據及學科方法。</p>
+<div class="tablewrap"><table><thead><tr><th>AI 技術層次</th><th>可能幫助我們診斷</th><th>相應的知識檢核</th></tr></thead><tbody><tr><td>Tokenization</td><td>歷史文本、異體字、少數語言的編碼與資源差異。</td><td>Evaluation、Validation：用相關任務及語料測試，不以符元數替代。</td></tr><tr><td>Embeddings</td><td>語意近似、概念關聯、跨語言表徵差異。</td><td>Validation：比較標註、語境及替代測量。</td></tr><tr><td>Attention / hidden states</td><td>上下文如何參與計算、哪些位置或特徵可能重要。</td><td>Justification 不等於 attention；機制需介入與因果檢驗。</td></tr><tr><td>Decoding / post-training</td><td>輸出偏好、語氣、取樣變異。</td><td>Evaluation 與 Verification 分開；必要時測校準性。</td></tr><tr><td>Retrieval / tools</td><td>模型實際接觸的證據及檢索缺失。</td><td>Grounding、Verification：原文定位及支持度。</td></tr><tr><td>Agent orchestration</td><td>研究步驟、重試、失敗、工具及人工介入。</td><td>Provenance：紀錄與權限；Justification：評估推論。</td></tr></tbody></table></div>
+<div class="quote">模型的機制是否可解釋，與模型產生的主張是否有證成，是兩個相互關聯、但不可互相替代的要求。</div>
+<h3>小組練習：提出一個可檢驗的問題</h3><p>選擇匯入紀錄中的一項具體發現。寫下：觀察到的現象、至少兩個可能成因、一個能區分成因的對照或介入、預期觀察，以及還需要哪些外部證據。例如固定模型與材料，只改提示中的情緒定義；或固定提示，比較檢索片段和完整上下文的差異。</p>
+<p>下午將從這類提問出發，區分可解釋性、機制可解釋性、程序透明、獨立知識驗證，以及未來研究評量的方式。</p>
+</section>
+<section id="teaching"><div class="kicker">Teaching notes</div><h2>建議教學節奏（180 分鐘）</h2><div class="tablewrap"><table><thead><tr><th>相對時間</th><th>主題</th><th>活動</th></tr></thead><tbody><tr><td>00:00–00:25</td><td>昨日研究回看</td><td>匯入匿名紀錄，選取一個錯誤、一個洞見及一個分歧。</td></tr><tr><td>00:25–00:35</td><td>五層研究系統</td><td>定位模型、檢索、工具及代理。</td></tr><tr><td>00:35–00:50</td><td>Tokenization</td><td>用同一字串調整 BPE 合併次數。</td></tr><tr><td>00:50–01:10</td><td>Embeddings</td><td>切換語境，解讀向量相似度。</td></tr><tr><td>01:10–01:30</td><td>Attention</td><td>調整查詢向量，觀察權重及加權和。</td></tr><tr><td>01:30–01:40</td><td>休息</td><td>—</td></tr><tr><td>01:40–02:00</td><td>生成與機率</td><td>改變提示、溫度、取樣；討論真確性。</td></tr><tr><td>02:00–02:20</td><td>訓練、對齊及推論</td><td>更新 toy logits、觀察學習目標；理解推論預算。</td></tr><tr><td>02:20–02:45</td><td>RAG、工具與代理</td><td>檢索反例與事件紀錄，辨別證據與流程。</td></tr><tr><td>02:45–03:00</td><td>機制與知識檢驗</td><td>設計對照或介入，銜接下午。</td></tr></tbody></table></div>
+<div class="inset"><div class="label">學習成果</div><p>能區分 token、embedding、attention 與生成分布；描述訓練與推論的差別；解釋 RAG 與代理的功能；辨認應採用外部驗證或內部機制檢驗的研究問題。</p></div></section>
+<section id="refs"><div class="kicker">References</div><h2>文獻與延伸閱讀</h2><ol class="refs">
+<li id="r1">Sennrich, R., Haddow, B., &amp; Birch, A. (2016). <a href="https://aclanthology.org/P16-1162/">Neural Machine Translation of Rare Words with Subword Units.</a> ACL.</li>
+<li id="r2">Peters, M. E. et al. (2018). <a href="https://aclanthology.org/N18-1202/">Deep Contextualized Word Representations.</a> NAACL.</li>
+<li id="r3">Vaswani, A. et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need.</a> NeurIPS.</li>
+<li id="r4">Jain, S., &amp; Wallace, B. C. (2019). <a href="https://aclanthology.org/N19-1357/">Attention is not Explanation.</a> NAACL. 相關方法論討論參見 Wiegreffe &amp; Pinter (2019), <a href="https://aclanthology.org/D19-1002/">Attention is not not Explanation.</a></li>
+<li id="r5">Brown, T. B. et al. (2020). <a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners.</a> NeurIPS.</li>
+<li id="r6">Kadavath, S. et al. (2022). <a href="https://arxiv.org/abs/2207.05221">Language Models (Mostly) Know What They Know.</a> arXiv.</li>
+<li id="r7">Ouyang, L. et al. (2022). <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback.</a> NeurIPS.</li>
+<li id="r8">Rafailov, R. et al. (2023). <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model.</a> NeurIPS.</li>
+<li id="r9">Wei, J. et al. (2022). <a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.</a> NeurIPS.</li>
+<li id="r10">Snell, C., Lee, J., Xu, K., &amp; Kumar, A. (2024, arXiv preprint). <a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters.</a></li>
+<li id="r11">Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). <a href="https://arxiv.org/abs/2305.04388">Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.</a> NeurIPS.</li>
+<li id="r12">Lewis, P. et al. (2020). <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.</a> NeurIPS.</li>
+<li id="r13">Gao, T., Yen, H., Yu, J., &amp; Chen, D. (2023). <a href="https://aclanthology.org/2023.emnlp-main.398/">Enabling Large Language Models to Generate Text with Citations.</a> EMNLP.</li>
+<li id="r14">Yao, S. et al. (2023). <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models.</a> ICLR.</li>
+</ol><p class="caption">共同案例：第一天下午〈一鍵研究〉、CHAI_Common_Corpus_v0.1.txt；原詩為公有領域作品，當中 P06 節錄自王維〈山居秋暝〉，<a href="https://zh.wikisource.org/zh-hant/山居秋暝">維基文庫原文</a>。本講義不將演示向量、分數或虛構紀錄作為研究發現。</p></section>
+<aside class="handoff"><b>回看原先的研究紀錄</b><p>本單元使用第一日下午完整研究 JSON，並提供虛構示範。請勿將教學模擬的數值當作真實模型觀察。</p><a href="AI_Agentic_Research_Workshop.html#console">返回第一日下午研究紀錄區</a></aside><nav class="chapter-nav" aria-label="相鄰單元"><a href="AI_Agentic_Research_Workshop.html"><small>上一單元 · 第一日 · 下午</small><strong>一鍵研究</strong></a><a href="AI_Mechanistic_Interpretability_Module1.html"><small>下一單元 · 第二日 · 下午</small><strong>看見 AI 如何計算</strong></a></nav><footer class="footer">CHAI 教學教材 · 所有互動使用本機程式，無網路模型呼叫 · 可離線閱讀（外部文獻連結需連線）。<br>字型依裝置支援而異；數學式採 MathML，請使用現代瀏覽器。</footer>
+</main></div>
+<script src="assets/module-3.js"></script><script src="assets/site.js"></script></body></html>

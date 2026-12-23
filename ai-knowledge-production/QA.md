@@ -1,0 +1,10 @@
+# CHAI 開放教材 v0.2 — QA, 2026-12-23 (Asia/Taipei)
+
+- Static site: 6 HTML pages, local CSS/JS, no external runtime libraries; original four teaching scripts retained byte-for-byte.
+- Desktop Chrome preview: all 6 pages opened; 6 diagnosis buttons, audit slider limits (10,000 produced, 200 examined, 9,800 pending), claim JSON download and confirmed reset exercised.
+- Agentic research: four prompt modes; corpus, prompt and task clipboard verified; valid group record, withdrawn-claim exclusion; corpus, prompt, initial snapshot, full JSON, CSV, anonymous review, custom prompt download succeeded. Restored downloaded record in Module 2; loaded the identical file in Module 3, with team, claim and withdrawal status correctly rendered.
+- Anatomy: demonstration selection/clear, BPE presets, custom input and merge boundaries, all contextual embeddings, attention sliders, three generation contexts, sampling and greedy selection, training update/loss/reset, RAG match/no match, context expansion, agent verification/no-verification and reset exercised.
+- MI: two mixture presets, 3 activation sliders, SAE lambda endpoints, 5 intervention tabs, exploration export, all 3 review cases and state preservation, review export, pledge export exercised. No page-script errors observed in tests.
+- Responsive: actual Chrome 390px iframe viewport (375px document width). Initially instructor guide bare tables overflowed; added horizontal table wrappers and re-tested six pages, scrollWidth=375 for all. Tables and navigation retain internal scrolling.
+- Link audit: local anchors, styles/scripts, resource and ZIP files checked; no missing targets or duplicate IDs. ZIP integrity checked.
+- Limits: evaluated in one desktop Chrome runtime, with responsive viewport simulation. Actual Safari/Firefox/mobile devices, printer/PDF output and third-party AI/Neuronpedia services not fully validated. External links inherited, not re-verified for availability or bibliographic accuracy in this integration. No real participant data used.
