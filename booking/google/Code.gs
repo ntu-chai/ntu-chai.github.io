@@ -7,8 +7,9 @@
 
 var TZ = 'Asia/Taipei';
 var LEAD_DAYS = 7;                    // 至少幾天前預約
-var CANCEL_DAYS = 2;                  // 最遲幾天前可以取消
-var GUIDE_URL = 'https://claude.ai/artifact/XoawbansBWMrW56ysFKaEY'; // 老師使用說明
+// 下面兩項是預設值，平常請在試算表「設定」分頁修改，不用重新部署
+var CANCEL_DAYS = 0;                  // 最遲幾天前可以取消；0 代表諮詢當天以前隨時可取消
+var GUIDE_URL = 'https://docs.google.com/document/d/1Rfzp0W0wtipNTTYFtKJj8HRDcZAaEbg1yvXEvfiF0CA/edit?usp=sharing'; // 老師使用說明
 var PAGE_URL = 'https://ntu-chai.github.io/booking/#application';     // 諮詢當天／取消預約
 var MODES = ['實體（CHAI）', '線上', 'CHAI 到我的系所'];
 var SEND_EMAIL = true;                // 是否寄確認信給老師（含預約編號）
@@ -18,7 +19,8 @@ var FILE_TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', 
 var RULES_VERSION = '2026-12-28d';
 var RULE_IDS = ['identity', 'noshare', 'purpose', 'cleanup', 'nobackup', 'quota', 'queue', 'rights', 'renew', 'credit', 'vendor'];
 
-var SLOT_SHEET = '時段', BOOK_SHEET = '預約', APP_SHEET = '申請表', STAFF_SHEET = '通知名單';
+var SLOT_SHEET = '時段', BOOK_SHEET = '預約', APP_SHEET = '申請表', STAFF_SHEET = '通知名單', SET_SHEET = '設定';
+var SET_HEAD = ['項目', '內容', '說明'], SET_GUIDE = '使用說明連結', SET_CANCEL = '取消期限（幾天前）';
 var STAFF_HEAD = ['姓名', 'Email', '通知', '備註'];
 var SLOT_HEAD = ['日期', '開始', '分鐘', '狀態', '備註'];
 var BOOK_HEAD = ['預約編號', '送出時間', '日期', '開始', '分鐘', '狀態', '研究主題', '教師姓名', '職稱', '系所', '研究領域', 'Email', '電話', '系上網頁', '人數', '晤談方式', '與會者', '服務類型', '需求說明', '資料型態', '資料量', '敏感度', '運算需求', '模型規模', '程式由誰撰寫', '技術經驗', '雲端連結', '附件資料夾', '備份已確認', '帳號已開通', '內部備註', '儲存位置（預填）', '月曆活動'];
@@ -40,6 +42,8 @@ function setup() {
   sheet_(ss, APP_SHEET, APP_HEAD);
   var staff = sheet_(ss, STAFF_SHEET, STAFF_HEAD);
   if (staff.getLastRow() < 2) staff.getRange(2, 1, 1, 4).setValues([['CHAI 共用信箱', 'chaiflntu@gmail.com', '是', '「通知」填「是」才會收到信；要加人就往下加一列']]);
+  var set = sheet_(ss, SET_SHEET, SET_HEAD);
+  if (set.getLastRow() < 2) set.getRange(2, 1, 2, 3).setNumberFormat('@').setValues([[SET_GUIDE, GUIDE_URL, '附在給老師的確認信裡'], [SET_CANCEL, String(CANCEL_DAYS), '0 代表隨時可以取消；填 2 代表最遲諮詢兩天前']]);
   if (slots.getLastRow() < 2) {
     var rows = defaultSlots_();
     slots.getRange(2, 1, rows.length, SLOT_HEAD.length).setNumberFormat('@').setValues(rows);
@@ -120,8 +124,8 @@ function book_(q) {
   mail_(email, 'CHAI 諮詢預約：' + when_(row), [
     '您好，CHAI 已收到您的諮詢預約。', '',
     '時間：' + when_(row) + '（約 ' + slot.minutes + ' 分鐘）', '方式：' + mode, '預約編號：' + code, '',
-    '諮詢前請先閱讀〈CHAI 運算服務：老師使用說明〉：', GUIDE_URL, '',
-    '若要取消預約，最遲請在諮詢兩天前，也就是 ' + label_(cancelBy_(row)) + '以前，到「諮詢當天／取消預約」頁面，輸入預約編號與這個 Email 取消：', PAGE_URL, '',
+    '諮詢前請先閱讀〈CHAI 運算服務：老師使用說明〉：', guideUrl_(), '',
+    '若要取消預約，請' + (cancelDays_() ? '在 ' + label_(cancelBy_(row)) + '以前' : '儘早') + '到「諮詢當天／取消預約」頁面，輸入預約編號與這個 Email 取消：', PAGE_URL, '',
     '諮詢當天也在同一個頁面，和 CHAI 一起逐條確認規定並填寫申請表，完成後當場開通帳號。', '',
     '若不是您本人預約，請直接回覆這封信。'].join('\n'));
   notifyStaff_('新的諮詢預約', row);
@@ -168,7 +172,12 @@ function cancel_(q) {
   notifyStaff_('諮詢預約已取消', r);
   return { ok: true };
 }
-function cancelBy_(r) { return new Date(Date.parse(ymd_(r[C.date]) + 'T00:00:00Z') - CANCEL_DAYS * 86400000).toISOString().slice(0, 10); }
+function setting_(name) {
+  try { var hit = rows_(SET_SHEET).filter(function (x) { return String(x[0]).trim() === name; })[0]; return hit ? String(hit[1]).trim() : ''; } catch (err) { return ''; }
+}
+function guideUrl_() { var u = setting_(SET_GUIDE); return /^https:\/\/\S+$/.test(u) ? u : GUIDE_URL; }
+function cancelDays_() { var n = setting_(SET_CANCEL); return /^\d{1,2}$/.test(n) ? Number(n) : CANCEL_DAYS; }
+function cancelBy_(r) { return new Date(Date.parse(ymd_(r[C.date]) + 'T00:00:00Z') - cancelDays_() * 86400000).toISOString().slice(0, 10); }
 function canCancel_(r) { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') <= cancelBy_(r); }
 
 // ---------- 月曆與通知 ----------
