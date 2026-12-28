@@ -20,7 +20,7 @@
   const ERR = {
     taken: '這個時段剛被選走，請換一個。', email: '請填臺大信箱（ntu.edu.tw）或 Gmail。', file: '附件格式不符或超過 20 MB。',
     invalid: '有欄位沒填完，請檢查後再送出。', notfound: '找不到這筆預約，請確認編號與 Email。', cancelled: '這筆預約已取消，請重新預約。',
-    opened: '帳號已開通，請直接聯絡 CHAI。', late: '已超過取消期限（諮詢兩天前），請直接回覆預約確認信聯絡 CHAI。', server: '系統暫時無法處理，請稍後再試。', network: '連線失敗，請稍後再試。'
+    opened: '帳號已開通，請直接聯絡 CHAI。', late: '這筆預約已不能在這裡取消，請直接回覆預約確認信聯絡 CHAI。', server: '系統暫時無法處理，請稍後再試。', network: '連線失敗，請稍後再試。'
   };
   const HOLIDAYS = ['2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-03-01', '2027-04-05', '2027-04-06', '2027-04-30', '2027-06-09'];
   const CLOSED = ['2027-01-21', '2027-01-27', '2027-01-28']; // 另有安排，停開
@@ -126,7 +126,7 @@
     busy = false; $('#send').disabled = false;
     if (!r.ok) { msg.textContent = ERR[r.error] || ERR.server; if (r.error === 'taken') loadSlots(); return; }
     msg.textContent = ''; form.reset(); files = []; drawFiles(); picked = null; loadSlots();
-    note('ok', el('b', { text: '預約完成：' + day(r.date) + ' ' + r.time }), el('div', { class: 'code', text: r.code }), '這是您的預約編號，諮詢當天要用它開啟申請表，請記下來。確認信會寄到您的信箱；若要取消，最遲請在諮詢兩天前到「諮詢當天／取消預約」取消。');
+    note('ok', el('b', { text: '預約完成：' + day(r.date) + ' ' + r.time }), el('div', { class: 'code', text: r.code }), '這是您的預約編號，諮詢當天要用它開啟申請表，請記下來。確認信會寄到您的信箱；若要取消，請儘早到「諮詢當天／取消預約」取消。');
     $('#note').scrollIntoView({ block: 'center' });
   });
 
