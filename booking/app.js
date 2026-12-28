@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const ENDPOINT = ((window.CHAI_BOOKING || {}).endpoint || '').trim();
-  const RULES_VERSION = '2026-12-28b'; // 改規定時，google/Code.gs 的 RULES_VERSION 與 RULE_IDS 要一起改
+  const RULES_VERSION = '2026-12-28c'; // 改規定時，google/Code.gs 的 RULES_VERSION 與 RULE_IDS 要一起改
   const RULES = [
     ['identity', '我是文學院專任或合聘教師，對我的帳號與助理帳號的所有使用負責。', 'I am full-time or joint-appointment faculty and responsible for all use of my account and my assistants’ accounts.'],
     ['noshare', '帳號、密碼與金鑰不借給別人；助理使用自己的帳號（至多兩位）。', 'I will not share accounts, passwords or keys; up to two assistants use their own accounts.'],
     ['purpose', '只用於研究與教學，不作商業或其他用途。', 'Research and teaching use only.'],
-    ['cleanup', '我知道工作用資料會定期清理，清理時間在諮詢時約定；未另約定時，暫存區 30 天未使用的檔案自動刪除，帳號停用 30 天後刪除專案空間。需要長期保留的常駐型資料庫，我會另外申請洽談。', 'Working data is cleaned regularly on a schedule agreed at the consultation; by default, scratch after 30 unused days, project storage 30 days after the account closes. Databases to be kept long-term need a separate application.'],
+    ['cleanup', '我知道工作用資料會定期清理：暫存區 30 天未使用的檔案自動刪除，帳號停用 30 天後刪除專案空間。需要長期保留的常駐型資料庫，我會另外申請洽談。', 'Working data is cleaned regularly: scratch after 30 unused days, project storage 30 days after the account closes. Databases to be kept long-term need a separate application.'],
     ['nobackup', '我知道 CHAI 不提供備份，也不負責網路管理；檔案遺失無法復原，我已另外保存一份，位置寫在申請表上。', 'CHAI provides no backups or network management; I keep my own copy and record where.'],
     ['quota', '專案空間 100 GB，用滿就無法寫入；不夠時另外申請。', 'Project storage is 100 GB; writes stop at the limit.'],
     ['queue', '主機由全院共用，工作需要排隊；一次超過 24 小時的工作須事先申請，在排定並公告的時段執行。', 'The machine is shared; jobs queue, and jobs over 24 hours run only in slots scheduled and announced in advance.'],
@@ -18,11 +18,13 @@
   const BACKUPS = ['學校或系所的儲存空間', '個人雲端硬碟', '外接硬碟', '個人或研究室電腦', '其他'];
   const EXT = ['pdf', 'png', 'jpg', 'jpeg', 'csv', 'txt', 'md', 'json'];
   const ERR = {
-    taken: '這個時段剛被選走，請換一個。', email: '請填臺大信箱（結尾是 ntu.edu.tw）。', file: '附件格式不符或超過 20 MB。',
+    taken: '這個時段剛被選走，請換一個。', email: '請填臺大信箱（ntu.edu.tw）或 Gmail。', file: '附件格式不符或超過 20 MB。',
     invalid: '有欄位沒填完，請檢查後再送出。', notfound: '找不到這筆預約，請確認編號與 Email。', cancelled: '這筆預約已取消，請重新預約。',
     opened: '帳號已開通，請直接聯絡 CHAI。', server: '系統暫時無法處理，請稍後再試。', network: '連線失敗，請稍後再試。'
   };
   const HOLIDAYS = ['2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-03-01', '2027-04-05', '2027-04-06', '2027-04-30', '2027-06-09'];
+  const CLOSED = ['2027-01-21', '2027-01-27', '2027-01-28']; // 另有安排，停開
+  const EXTRA = { '2027-01-25': ['10:00', '11:00', '14:00', '15:00'] }; // 加開
 
   const $ = s => document.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {
@@ -49,9 +51,9 @@
     const out = [];
     for (let d = Date.UTC(2027, 0, 4); d <= Date.UTC(2027, 5, 30); d += 864e5) {
       const x = new Date(d), date = x.toISOString().slice(0, 10);
-      if (HOLIDAYS.includes(date)) continue;
+      if (HOLIDAYS.includes(date) || CLOSED.includes(date)) continue;
       const plan = { 3: ['14:00', '15:00'], 4: ['10:00', '11:00'] }; // 週三下午、週四上午
-      (plan[x.getUTCDay()] || []).forEach(time => { if (Date.parse(date + 'T' + time + ':00+08:00') >= Date.now() + 7 * 864e5) out.push({ id: date + ' ' + time, date, time, minutes: 60 }); });
+      (EXTRA[date] || plan[x.getUTCDay()] || []).forEach(time => { if (Date.parse(date + 'T' + time + ':00+08:00') >= Date.now() + 7 * 864e5) out.push({ id: date + ' ' + time, date, time, minutes: 60 }); });
     }
     return out;
   };
@@ -112,11 +114,12 @@
     if (!picked) { msg.textContent = '請先選擇時段。'; $('#slots').scrollIntoView({ block: 'center' }); return; }
     const bad = [...form.elements].find(i => i.required && !i.value.trim());
     if (bad) { msg.textContent = '有必填欄位沒填。'; bad.focus(); return; }
-    if (!form.email.checkValidity() || !/@([a-z0-9-]+\.)*ntu\.edu\.tw$/i.test(form.email.value.trim())) { msg.textContent = ERR.email; form.email.focus(); return; }
+    if (!form.email.checkValidity() || !/@(([a-z0-9-]+\.)*ntu\.edu\.tw|gmail\.com)$/i.test(form.email.value.trim())) { msg.textContent = ERR.email; form.email.focus(); return; }
+    if (!form.profile.checkValidity() || !/^https?:\/\//i.test(form.profile.value.trim())) { msg.textContent = '系上網頁連結請貼完整網址（https://…）。'; form.profile.focus(); return; }
     if (!ticks('services').length) { msg.textContent = '請選擇服務類型。'; $('#services input').focus(); return; }
     busy = true; $('#send').disabled = true; msg.textContent = '送出中，請不要關閉頁面…';
     const body = { action: 'book', slot: picked, services: ticks('services'), dataTypes: ticks('dataTypes'), files: [] };
-    ['project', 'pi', 'rank', 'dept', 'field', 'email', 'phone', 'headcount', 'mode', 'attendees', 'needs', 'dataSize', 'sensitivity', 'compute', 'model', 'coder', 'skill', 'link'].forEach(k => { body[k] = form[k].value.trim(); });
+    ['project', 'pi', 'rank', 'dept', 'field', 'email', 'phone', 'profile', 'headcount', 'mode', 'attendees', 'needs', 'dataSize', 'sensitivity', 'compute', 'model', 'coder', 'skill', 'link'].forEach(k => { body[k] = form[k].value.trim(); });
     let r;
     try { for (const f of files) body.files.push({ name: f.name, data: await b64(f) }); r = await post(body); } catch (x) { r = { ok: false, error: 'file' }; }
     busy = false; $('#send').disabled = false;

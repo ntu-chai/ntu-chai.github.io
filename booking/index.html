@@ -79,7 +79,7 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
     <form id="book" novalidate>
     <section class="card">
       <h2>1. 選擇時段 <small>Pick a time slot</small></h2>
-      <p class="hint">每週三 14:00–16:00、週四 10:00–12:00，國定假日停開。每次約 60 分鐘，由 CHAI 負責人與技術組出席，請於一週前預約。只有老師一人時可實體或線上，多於一人時，CHAI 到您的系所討論。</p>
+      <p class="hint">每週三 14:00–16:00、週四 10:00–12:00，國定假日停開。1 月 21、27、28 日停開，1 月 25 日（週一）加開上午、下午各兩個時段。每次約 60 分鐘，由 CHAI 負責人與技術組出席，請於一週前預約。只有老師一人時可實體或線上，多於一人時，CHAI 到您的系所討論。</p>
       <div id="slots"><p class="hint">載入時段中…</p></div>
     </section>
     <section class="card">
@@ -91,8 +91,9 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
         <label class="f">職稱 <i>Title</i> <em>*</em><select name="rank" required><option value="">請選擇</option><option>專任教授</option><option>專任副教授</option><option>專任助理教授</option><option>專任講師</option><option>合聘教師</option></select></label>
         <label class="f">系所 <i>Department</i> <em>*</em><input name="dept" maxlength="120" required></label>
         <label class="f">研究領域 <i>Field</i> <em>*</em><input name="field" maxlength="100" required></label>
-        <label class="f">臺大 Email <em>*</em><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@ntu.edu.tw" required></label>
+        <label class="f">Email（臺大信箱或 Gmail） <em>*</em><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@ntu.edu.tw" required></label>
         <label class="f">電話／分機 <i>Phone</i><input name="phone" maxlength="40" autocomplete="tel"></label>
+        <label class="f full">系上網頁連結 <i>Department web page</i> <em>*</em><input name="profile" type="url" maxlength="500" placeholder="https://" required><i>請貼系所網站上列有您姓名與職稱的頁面，用來確認專任或合聘身分。</i></label>
         <label class="f">晤談人數 <i>Attendees</i> <em>*</em><input name="headcount" type="number" min="1" max="10" value="1" required></label>
         <label class="f">晤談方式 <i>Mode</i><select name="mode"><option>實體（CHAI）</option><option>線上</option><option>CHAI 到我的系所</option></select></label>
         <label class="f full">與會者姓名與身分，一人一行 <i>Who will attend</i> <em>*</em><textarea name="attendees" maxlength="1000" placeholder="王大明｜教授&#10;陳小華｜助理" required></textarea></label>
