@@ -60,6 +60,8 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
 .rule:has(:checked){border-color:var(--green)}
 .files{list-style:none;margin:8px 0 0;padding:0;font-size:14px}.files li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
 .files button{font:inherit;border:0;background:none;color:var(--red);cursor:pointer;text-decoration:underline}
+.keep{display:block;margin-top:8px;max-width:520px;font-size:14px;font-weight:500}
+.keep input{margin-top:4px}
 .trap{position:absolute;left:-9999px}
 </style>
 </head>
@@ -72,7 +74,7 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
   <div id="note" class="note" role="status" hidden></div>
   <div class="tabs" role="tablist">
     <button role="tab" id="t1" aria-controls="p1" aria-selected="true">預約諮詢 Book</button>
-    <button role="tab" id="t2" aria-controls="p2" aria-selected="false">諮詢當天：申請表 Application</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false">諮詢當天／取消預約 Application or cancel</button>
   </div>
 
   <div id="p1" role="tabpanel" aria-labelledby="t1">
@@ -103,14 +105,13 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
       <h2>3. 服務需求 <small>What you need</small></h2>
       <p class="hint">不確定的項目可以留「不確定」，諮詢時一起討論。</p>
       <fieldset id="services"><legend>服務類型，可複選 <em>*</em></legend><div class="checks">
-        <label><input type="checkbox" value="使用現成工具">使用現成工具（OCR、逐字稿、檢索、問答）</label>
-        <label><input type="checkbox" value="客製化工具或寫程式">客製化工具或寫程式（申請約談）</label>
+        <label><input type="checkbox" value="客製化工具">客製化工具（申請約談）</label>
         <label><input type="checkbox" value="模型微調">模型微調（申請約談）</label>
         <label><input type="checkbox" value="標註／檢索平台">標註／檢索平台（不含個人網站）</label>
         <label><input type="checkbox" value="常駐型資料庫">常駐型資料庫（長期保留，另外洽談）</label>
         <label><input type="checkbox" value="尚不確定">尚不確定</label></div></fieldset>
       <div class="grid" style="margin-top:16px">
-        <label class="f full">需求說明 <i>What do you want to do?</i> <em>*</em><textarea name="needs" maxlength="3000" placeholder="例：把 3,000 頁清代檔案掃描轉成文字並可檢索" required></textarea></label>
+        <label class="f full">需求說明 <i>What do you want to do?</i> <em>*</em><textarea name="needs" maxlength="3000" placeholder="例：圖片檢索" required></textarea></label>
         <fieldset id="dataTypes" class="full"><legend>資料型態</legend><div class="checks">
           <label><input type="checkbox" value="文本">文本</label><label><input type="checkbox" value="掃描影像">掃描影像</label><label><input type="checkbox" value="圖像">圖像</label><label><input type="checkbox" value="音訊">音訊</label><label><input type="checkbox" value="影片">影片</label><label><input type="checkbox" value="表格">表格</label></div></fieldset>
         <label class="f">資料量<select name="dataSize"><option>不確定</option><option>100 GB 以下</option><option>100 GB–1 TB</option><option>超過 1 TB</option></select></label>
@@ -130,9 +131,9 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
     </section>
     <section class="card">
       <h2>5. 諮詢時逐條討論的事項 <small>What we go through together</small></h2>
-      <p class="hint">現在不用勾選，請先看過。諮詢當天逐條勾選，全部同意才完成申請。</p>
+      <p class="hint">現在不用勾選，請先看過；儲存位置可以先填，諮詢時再確認。諮詢當天逐條勾選，全部同意才完成申請。</p>
       <ol class="rules" id="preview"></ol>
-      <p class="hint" style="margin-top:16px">您填寫的資料會存入 CHAI 的 Google 雲端硬碟，只用於安排諮詢與管理帳號。</p>
+      <p class="hint" style="margin-top:16px">您填寫的資料會存入 CHAI 的 Google 雲端硬碟，只用於安排諮詢與管理帳號。若要取消預約，最遲請在諮詢兩天前到「諮詢當天／取消預約」取消。</p>
       <label class="trap" aria-hidden="true">請留白<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row"><button class="btn" id="send">送出預約 Submit</button><span id="msg" role="alert"></span></div>
     </section>
@@ -141,12 +142,12 @@ ol.rules{margin:0;padding-left:24px}ol.rules li{margin-bottom:8px}
 
   <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
     <section class="card">
-      <h2>諮詢當天的申請表 <small>Application</small></h2>
-      <p class="hint">請和 CHAI 一起填寫。先用預約編號與預約時的 Email 開啟。</p>
+      <h2>取消預約或填寫申請表 <small>Cancel or apply</small></h2>
+      <p class="hint">請輸入確認信裡的預約編號與預約時的 Email。取消預約最遲在諮詢兩天前；申請表請在諮詢當天和 CHAI 一起填寫。</p>
       <form id="find" novalidate>
         <div class="grid"><label class="f">預約編號<input name="code" maxlength="20" autocomplete="off" autocapitalize="characters" required></label>
         <label class="f">預約時的 Email<input name="email" type="email" maxlength="120" required></label></div>
-        <div class="row" style="margin-top:16px"><button class="btn" id="open">開啟申請表</button><span id="fmsg" role="alert"></span></div>
+        <div class="row" style="margin-top:16px"><button type="button" class="btn plain" id="cancel">取消預約 Cancel</button><button class="btn" id="open">開啟申請表 Application</button><span id="fmsg" role="alert"></span></div>
       </form>
     </section>
     <section class="card" id="app" hidden></section>
