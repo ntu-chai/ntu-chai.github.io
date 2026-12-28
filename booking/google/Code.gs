@@ -9,23 +9,26 @@ var TZ = 'Asia/Taipei';
 var LEAD_DAYS = 7;                    // 至少幾天前預約
 var STAFF_EMAIL = '';                 // 新預約要通知誰，多人用逗號隔開；空白就不通知
 var SEND_EMAIL = true;                // 是否寄確認信給老師（含預約編號）
-var EMAIL_RULE = /@([a-z0-9-]+\.)*ntu\.edu\.tw$/i; // 只收臺大信箱
+var EMAIL_RULE = /@(([a-z0-9-]+\.)*ntu\.edu\.tw|gmail\.com)$/i; // 只收臺大信箱與 Gmail
 var MAX_FILES_BYTES = 20 * 1024 * 1024;
 var FILE_TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', csv: 'text/csv', txt: 'text/plain', md: 'text/markdown', json: 'application/json' };
-var RULES_VERSION = '2026-12-28b';
+var RULES_VERSION = '2026-12-28c';
 var RULE_IDS = ['identity', 'noshare', 'purpose', 'cleanup', 'nobackup', 'quota', 'queue', 'rights', 'renew', 'credit', 'vendor'];
 
 var SLOT_SHEET = '時段', BOOK_SHEET = '預約', APP_SHEET = '申請表';
 var SLOT_HEAD = ['日期', '開始', '分鐘', '狀態', '備註'];
-var BOOK_HEAD = ['預約編號', '送出時間', '日期', '開始', '分鐘', '狀態', '研究主題', '教師姓名', '職稱', '系所', '研究領域', 'Email', '電話', '人數', '晤談方式', '與會者', '服務類型', '需求說明', '資料型態', '資料量', '敏感度', '運算需求', '模型規模', '程式由誰撰寫', '技術經驗', '雲端連結', '附件資料夾', '備份已確認', '帳號已開通', '內部備註'];
+var BOOK_HEAD = ['預約編號', '送出時間', '日期', '開始', '分鐘', '狀態', '研究主題', '教師姓名', '職稱', '系所', '研究領域', 'Email', '電話', '系上網頁', '人數', '晤談方式', '與會者', '服務類型', '需求說明', '資料型態', '資料量', '敏感度', '運算需求', '模型規模', '程式由誰撰寫', '技術經驗', '雲端連結', '附件資料夾', '備份已確認', '帳號已開通', '內部備註'];
 var APP_HEAD = ['預約編號', '送出時間', '教師姓名', 'Email', '同意條數', '規定版本', '備份方式', '備份位置', '助理 1 姓名', '助理 1 Email', '助理 2 姓名', '助理 2 Email'];
 
 // 2027 年落在平日的國定假日（行政院人事行政總處公告）
 var HOLIDAYS = ['2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-03-01', '2027-04-05', '2027-04-06', '2027-04-30', '2027-06-09', '2027-09-15', '2027-09-28', '2027-10-11', '2027-10-25', '2027-12-24', '2027-12-31'];
+var CLOSED = ['2027-01-21', '2027-01-27', '2027-01-28']; // 另有安排，停開
+var EXTRA = { '2027-01-25': ['10:00', '11:00', '14:00', '15:00'] }; // 加開
 
 /** 第一次使用時執行：建立三個分頁，並排好 2027 年 1 月到 6 月的時段。重複執行不會覆蓋資料。 */
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  // 從試算表的「擴充功能」開啟時用該試算表；從 script.google.com 開啟時自動建立一份
+  var ss = SpreadsheetApp.getActiveSpreadsheet() || (PropertiesService.getScriptProperties().getProperty('SHEET_ID') ? ss_() : SpreadsheetApp.create('CHAI 諮詢預約'));
   ss.setSpreadsheetTimeZone(TZ);
   var slots = sheet_(ss, SLOT_SHEET, SLOT_HEAD);
   sheet_(ss, BOOK_SHEET, BOOK_HEAD);
@@ -35,15 +38,16 @@ function setup() {
     slots.getRange(2, 1, rows.length, SLOT_HEAD.length).setNumberFormat('@').setValues(rows);
   }
   PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
+  console.log('試算表：' + ss.getUrl());
 }
 
 function defaultSlots_() {
   var rows = [];
   for (var d = Date.UTC(2027, 0, 4); d <= Date.UTC(2027, 5, 30); d += 86400000) {
     var x = new Date(d), ymd = x.toISOString().slice(0, 10), w = x.getUTCDay();
-    if (HOLIDAYS.indexOf(ymd) >= 0) continue;
+    if (HOLIDAYS.indexOf(ymd) >= 0 || CLOSED.indexOf(ymd) >= 0) continue;
     var plan = { 3: ['14:00', '15:00'], 4: ['10:00', '11:00'] }; // 週三下午、週四上午
-    (plan[w] || []).forEach(function (t) { rows.push([ymd, t, '60', '開放', '']); });
+    (EXTRA[ymd] || plan[w] || []).forEach(function (t) { rows.push([ymd, t, '60', '開放', '']); });
   }
   return rows;
 }
@@ -73,10 +77,11 @@ function doPost(e) {
 
 // ---------- 預約 ----------
 function book_(q) {
-  var need = ['project', 'pi', 'rank', 'dept', 'field', 'email', 'attendees', 'needs'];
+  var need = ['project', 'pi', 'rank', 'dept', 'field', 'email', 'profile', 'attendees', 'needs'];
   for (var i = 0; i < need.length; i++) if (!str_(q[need[i]])) return { ok: false, error: 'invalid' };
   var email = str_(q.email, 120).toLowerCase();
   if (!EMAIL_RULE.test(email)) return { ok: false, error: 'email' };
+  if (!/^https?:\/\//i.test(str_(q.profile))) return { ok: false, error: 'invalid' };
   if (!list_(q.services)) return { ok: false, error: 'invalid' };
   var slot = openSlots_().filter(function (s) { return s.id === q.slot; })[0];
   if (!slot) return { ok: false, error: 'taken' };
@@ -97,7 +102,7 @@ function book_(q) {
     folder = f.getUrl();
   }
   var count = Math.max(1, Math.min(10, Number(q.headcount) || 1));
-  append_(BOOK_SHEET, [code, now_(), slot.date, slot.time, slot.minutes, '待確認', str_(q.project, 200), str_(q.pi, 80), str_(q.rank, 40), str_(q.dept, 120), str_(q.field, 100), email, str_(q.phone, 40), count, str_(q.mode, 60), str_(q.attendees, 1000), list_(q.services), str_(q.needs, 3000), list_(q.dataTypes), str_(q.dataSize, 40), str_(q.sensitivity, 60), str_(q.compute, 60), str_(q.model, 40), str_(q.coder, 40), str_(q.skill, 60), str_(q.link, 500), folder, '', '', '']);
+  append_(BOOK_SHEET, [code, now_(), slot.date, slot.time, slot.minutes, '待確認', str_(q.project, 200), str_(q.pi, 80), str_(q.rank, 40), str_(q.dept, 120), str_(q.field, 100), email, str_(q.phone, 40), str_(q.profile, 500), count, str_(q.mode, 60), str_(q.attendees, 1000), list_(q.services), str_(q.needs, 3000), list_(q.dataTypes), str_(q.dataSize, 40), str_(q.sensitivity, 60), str_(q.compute, 60), str_(q.model, 40), str_(q.coder, 40), str_(q.skill, 60), str_(q.link, 500), folder, '', '', '']);
   mail_(email, 'CHAI 諮詢預約 ' + slot.date + ' ' + slot.time, [
     '您好，CHAI 已收到您的諮詢預約。', '',
     '時間：' + slot.date + ' ' + slot.time + '（約 60 分鐘）', '預約編號：' + code, '',
@@ -119,7 +124,7 @@ function lookup_(q) {
   var r = find_(q);
   if (!r) return { ok: false, error: 'notfound' };
   var done = rows_(APP_SHEET).some(function (a) { return a[0] === r[0]; });
-  return { ok: true, project: r[6], date: ymd_(r[2]), time: hm_(r[3]), status: r[5], applied: done, opened: isTrue_(r[28]) };
+  return { ok: true, project: r[6], date: ymd_(r[2]), time: hm_(r[3]), status: r[5], applied: done, opened: isTrue_(r[29]) };
 }
 function apply_(q) {
   var r = find_(q);
@@ -136,7 +141,7 @@ function apply_(q) {
 function cancel_(q) {
   var r = find_(q);
   if (!r) return { ok: false, error: 'notfound' };
-  if (isTrue_(r[28])) return { ok: false, error: 'opened' };
+  if (isTrue_(r[29])) return { ok: false, error: 'opened' };
   book_sheet_().getRange(r.row, 6).setValue('已取消');
   return { ok: true };
 }
