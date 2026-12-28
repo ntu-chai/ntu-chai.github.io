@@ -1,11 +1,11 @@
 (() => {
   'use strict';
   const ENDPOINT = ((window.CHAI_BOOKING || {}).endpoint || '').trim();
-  const RULES_VERSION = '2026-12-28d'; // 改規定時，google/Code.gs 的 RULES_VERSION 與 RULE_IDS 要一起改
+  const RULES_VERSION = '2026-12-28e'; // 改規定時，google/Code.gs 的 RULES_VERSION 與 RULE_IDS 要一起改
   const RULES = [
     ['identity', '我是文學院專任或合聘教師，對我的帳號與助理帳號的所有使用負責。', 'I am full-time or joint-appointment faculty and responsible for all use of my account and my assistants’ accounts.'],
     ['noshare', '帳號、密碼與金鑰不借給別人；助理使用自己的帳號（至多兩位）。', 'I will not share accounts, passwords or keys; up to two assistants use their own accounts.'],
-    ['purpose', '只用於研究與教學，不作商業或其他用途。', 'Research and teaching use only.'],
+    ['purpose', '帳號僅能存放研究需要的資料，不作商業或其他用途。', 'The account holds data needed for research only; no commercial or other use.'],
     ['cleanup', '我知道工作用資料會定期清理：暫存區 30 天未使用的檔案自動刪除，帳號停用 30 天後刪除專案空間。需要長期保留的常駐型資料庫，我會另外申請洽談。', 'Working data is cleaned regularly: scratch after 30 unused days, project storage 30 days after the account closes. Databases to be kept long-term need a separate application.'],
     ['nobackup', '我知道 CHAI 不提供備份，也不負責網路管理；檔案遺失無法復原，我已另外保存一份，儲存位置填在這裡：', 'CHAI provides no backups or network management; I keep my own copy, stored at:'],
     ['quota', '專案空間 100 GB，用滿就無法寫入；不夠時另外申請。', 'Project storage is 100 GB; writes stop at the limit.'],
