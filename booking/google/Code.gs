@@ -16,7 +16,7 @@ var SEND_EMAIL = true;                // 是否寄確認信給老師（含預約
 var EMAIL_RULE = /@(([a-z0-9-]+\.)*ntu\.edu\.tw|gmail\.com)$/i; // 只收臺大信箱與 Gmail
 var MAX_FILES_BYTES = 20 * 1024 * 1024;
 var FILE_TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', csv: 'text/csv', txt: 'text/plain', md: 'text/markdown', json: 'application/json' };
-var RULES_VERSION = '2026-12-28d';
+var RULES_VERSION = '2026-12-28e';
 var RULE_IDS = ['identity', 'noshare', 'purpose', 'cleanup', 'nobackup', 'quota', 'queue', 'rights', 'renew', 'credit', 'vendor'];
 
 var SLOT_SHEET = '時段', BOOK_SHEET = '預約', APP_SHEET = '申請表', STAFF_SHEET = '通知名單', SET_SHEET = '設定';
@@ -223,7 +223,7 @@ function notifyStaff_(title, r) {
 }
 function summary_(r) {
   return ['教師：' + r[C.pi] + '（' + r[C.dept] + '，' + r[C.rank] + '）', '研究主題：' + r[C.project], '服務類型：' + r[C.services], '需求：' + r[C.needs],
-    '方式：' + r[C.mode] + '，' + r[C.headcount] + ' 人', '與會者：' + r[C.attendees], '系上網頁：' + r[C.profile], '預約編號：' + r[C.code], '', '完整資料：' + ss_().getUrl()].join('\n');
+    '方式：' + r[C.mode] + '，' + r[C.headcount] + ' 人', '與會者：' + r[C.attendees], '系上網頁：' + r[C.profile], '預約編號：' + r[C.code], '', '預約網站（諮詢當天／取消預約）：' + PAGE_URL, '完整資料：' + ss_().getUrl()].join('\n');
 }
 function label_(ymd) { var d = new Date(ymd + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + ' 月 ' + d.getUTCDate() + ' 日（週' + '日一二三四五六'.charAt(d.getUTCDay()) + '）'; }
 function when_(r) { return ymd_(r[C.date]).slice(0, 4) + ' 年 ' + label_(ymd_(r[C.date])) + hm_(r[C.time]); }
